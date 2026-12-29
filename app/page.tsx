@@ -5,7 +5,7 @@ import { HomePageClient } from '@/components/HomePageClient';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="app-shell">
       <SiteHeader />
       <HomePageClient />
       <SiteFooter />

@@ -116,14 +116,8 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body
-        suppressHydrationWarning
-        className="bg-[var(--bg-canvas)] text-[var(--text-primary)] font-sans antialiased selection:bg-[#A8DADC] selection:text-[#0D1929] overflow-x-hidden"
-      >
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#A8DADC] focus:text-[#0D1929] focus:font-mono focus:text-xs focus:font-semibold"
-        >
+      <body suppressHydrationWarning>
+        <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
         <script

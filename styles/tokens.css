@@ -1,0 +1,216 @@
+/* Core Brand Palette & Dual Theme CSS3 Custom Properties */
+
+:root,
+html[data-theme="dark"] {
+  /* Core Brand Palette */
+  --punch-red: #e63946;
+  --honeydew: #f1faee;
+  --frosted-blue: #a8dadc;
+  --cerulean: #457b9d;
+  --oxford-navy: #1d3557;
+  --midnight: #0d1929;
+  --midnight-surface: #14263f;
+
+  /* Typography Families (injected by next/font/google on <html>) */
+  --font-display: var(--font-syne), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  /* Midnight Blueprint Dark Theme Tokens (Default) */
+  --bg-canvas: #0d1929;
+  --bg-surface: #14263f;
+  --bg-elevated: #1d3557;
+  --bg-header: rgba(20, 38, 63, 0.85);
+  --bg-header-scrolled: rgba(20, 38, 63, 0.92);
+  --bg-overlay: rgba(13, 25, 41, 0.82);
+
+  /* Typography & Semantic Foregrounds */
+  --text-primary: #f1faee;
+  --text-secondary: #b0cadb;
+  --text-muted: #84a5bc;
+  --text-accent: #a8dadc;
+  --text-danger: #ff5a67;
+
+  /* Header / Nav / Theme-Specific Surface Overrides */
+  --nav-text: #9cb8cc;
+  --nav-hover: #f1faee;
+  --nav-active: #a8dadc;
+  --nav-indicator: #a8dadc;
+  --header-border: #243e5c;
+  --header-shadow: 0 4px 24px rgba(6, 13, 22, 0.35);
+  --brand-badge-bg: #a8dadc;
+  --brand-badge-fg: #0d1929;
+  --brand-name: #f1faee;
+  --brand-name-hover: #a8dadc;
+  --social-hover-bg: rgba(29, 53, 87, 0.6);
+  --social-hover-fg: #a8dadc;
+  --social-divider: #243e5c;
+  --menu-btn-bg: #14263f;
+  --menu-btn-fg: #f1faee;
+  --menu-btn-hover-border: #a8dadc;
+  --menu-btn-hover-fg: #a8dadc;
+  --mobile-panel-bg: #14263f;
+  --mobile-panel-border: #243e5c;
+  --mobile-panel-shadow: 0 16px 40px rgba(6, 13, 22, 0.5);
+  --mobile-divider: #243e5c;
+  --cta-hover-bg: #a8dadc;
+  --cta-hover-fg: #0d1929;
+
+  /* Borders, Grid & Focus */
+  --border-subtle: #243e5c;
+  --border-strong: #457b9d;
+  --grid-stroke: #457b9d;
+  --focus-ring: #a8dadc;
+
+  /* Interactive & CTA Tokens */
+  --accent-primary: #a8dadc;
+  --accent-primary-fg: #0d1929;
+  --accent-primary-muted: #1d3557;
+  --accent-cta: #e63946;
+  --accent-cta-fg: #f1faee;
+  --accent-cta-hover: #d62839;
+  --accent-technical: #629bb8;
+
+  /* Theme-Specific Elevation Shadows */
+  --shadow-card: 0 8px 26px rgba(6, 13, 22, 0.28);
+  --shadow-elevated: 0 14px 38px rgba(6, 13, 22, 0.42);
+  --shadow-top-btn: 0 10px 28px rgba(6, 13, 22, 0.55);
+
+  /* Back to top button */
+  --btt-bg: #14263f;
+  --btt-fg: #f1faee;
+  --btt-hover-bg: #1d3557;
+  --btt-label-hover: #a8dadc;
+  --btt-track: #1d3557;
+  --btt-icon-hover-bg: #a8dadc;
+  --btt-icon-hover-fg: #0d1929;
+  --btt-fill-hover: #a8dadc;
+
+  /* Theme toggle pill */
+  --pill-outer-bg: linear-gradient(180deg, #1e375a 0%, #12233a 100%);
+  --pill-outer-border: #2b4c73;
+  --pill-outer-border-hover: rgba(168, 218, 220, 0.7);
+  --pill-outer-shadow: 0 6px 18px rgba(6, 13, 22, 0.55),
+    inset 0 1px 1px rgba(168, 218, 220, 0.28),
+    inset 0 -1px 1px rgba(6, 13, 22, 0.6);
+  --pill-well-bg: linear-gradient(180deg, #091320 0%, #0d1929 100%);
+  --pill-well-shadow: inset 0 2px 5px rgba(3, 8, 15, 0.85),
+    inset 0 -1px 1px rgba(168, 218, 220, 0.12);
+  --pill-thumb-bg: radial-gradient(
+    115% 110% at 50% 18%,
+    #1d3557 0%,
+    #274c77 52%,
+    #457b9d 84%,
+    #a8dadc 100%
+  );
+  --pill-thumb-shadow: 0 3px 10px rgba(6, 13, 22, 0.65),
+    0 0 12px rgba(168, 218, 220, 0.25),
+    inset 0 1px 2px rgba(241, 250, 238, 0.35),
+    inset 0 -2px 4px rgba(168, 218, 220, 0.55);
+
+  /* Visual Canvas accents */
+  --sim-bar-bg: rgba(29, 53, 87, 0.65);
+  --sim-footer-bg: rgba(29, 53, 87, 0.45);
+  --modal-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  /* Daylight Blueprint Light Theme Tokens */
+  --bg-canvas: #f1faee;
+  --bg-surface: #ffffff;
+  --bg-elevated: #e3f1ed;
+  --bg-header: rgba(255, 255, 255, 0.9);
+  --bg-header-scrolled: rgba(241, 250, 238, 0.94);
+  --bg-overlay: rgba(29, 53, 87, 0.65);
+
+  /* Typography & Semantic Foregrounds */
+  --text-primary: #1d3557;
+  --text-secondary: #2c5270;
+  --text-muted: #416d8a;
+  --text-accent: #1d3557;
+  --text-danger: #c81e2b;
+
+  /* Header / Nav / Theme-Specific Surface Overrides */
+  --nav-text: #3b6b8a;
+  --nav-hover: #1d3557;
+  --nav-active: #1d3557;
+  --nav-indicator: #e63946;
+  --header-border: #a8dadc;
+  --header-shadow: 0 4px 24px rgba(29, 53, 87, 0.1);
+  --brand-badge-bg: #1d3557;
+  --brand-badge-fg: #f1faee;
+  --brand-name: #1d3557;
+  --brand-name-hover: #e63946;
+  --social-hover-bg: rgba(168, 218, 220, 0.3);
+  --social-hover-fg: #e63946;
+  --social-divider: #a8dadc;
+  --menu-btn-bg: #ffffff;
+  --menu-btn-fg: #1d3557;
+  --menu-btn-hover-border: #e63946;
+  --menu-btn-hover-fg: #e63946;
+  --mobile-panel-bg: #ffffff;
+  --mobile-panel-border: #a8dadc;
+  --mobile-panel-shadow: 0 16px 40px rgba(29, 53, 87, 0.16);
+  --mobile-divider: rgba(168, 218, 220, 0.6);
+  --cta-hover-bg: #1d3557;
+  --cta-hover-fg: #f1faee;
+
+  /* Borders, Grid & Focus */
+  --border-subtle: #b8dce0;
+  --border-strong: #457b9d;
+  --grid-stroke: #457b9d;
+  --focus-ring: #1d3557;
+
+  /* Interactive & CTA Tokens */
+  --accent-primary: #1d3557;
+  --accent-primary-fg: #f1faee;
+  --accent-primary-muted: #a8dadc;
+  --accent-cta: #d62839;
+  --accent-cta-fg: #f1faee;
+  --accent-cta-hover: #1d3557;
+  --accent-technical: #2c5270;
+
+  /* Theme-Specific Elevation Shadows */
+  --shadow-card: 0 8px 24px rgba(29, 53, 87, 0.08);
+  --shadow-elevated: 0 14px 34px rgba(29, 53, 87, 0.14);
+  --shadow-top-btn: 0 10px 28px rgba(29, 53, 87, 0.18);
+
+  /* Back to top button */
+  --btt-bg: #ffffff;
+  --btt-fg: #1d3557;
+  --btt-hover-bg: #f1faee;
+  --btt-label-hover: #e63946;
+  --btt-track: rgba(168, 218, 220, 0.55);
+  --btt-icon-hover-bg: #1d3557;
+  --btt-icon-hover-fg: #f1faee;
+  --btt-fill-hover: #1d3557;
+
+  /* Theme toggle pill */
+  --pill-outer-bg: linear-gradient(180deg, #ffffff 0%, #e2f1ee 100%);
+  --pill-outer-border: #c5e3e6;
+  --pill-outer-border-hover: rgba(69, 123, 157, 0.6);
+  --pill-outer-shadow: 0 6px 18px rgba(29, 53, 87, 0.14),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(69, 123, 157, 0.18);
+  --pill-well-bg: linear-gradient(180deg, #d5e8ec 0%, #e6f3f4 100%);
+  --pill-well-shadow: inset 0 2px 5px rgba(29, 53, 87, 0.14),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.8);
+  --pill-thumb-bg: radial-gradient(
+    115% 110% at 50% 18%,
+    #1d3557 0%,
+    #2a5683 48%,
+    #457b9d 80%,
+    #a8dadc 100%
+  );
+  --pill-thumb-shadow: 0 4px 10px rgba(29, 53, 87, 0.32),
+    0 0 10px rgba(69, 123, 157, 0.28),
+    inset 0 1px 2px rgba(241, 250, 238, 0.4),
+    inset 0 -2px 4px rgba(168, 218, 220, 0.65);
+
+  /* Visual Canvas accents */
+  --sim-bar-bg: rgba(227, 241, 237, 0.65);
+  --sim-footer-bg: rgba(227, 241, 237, 0.45);
+  --modal-shadow: 0 25px 50px -12px rgba(29, 53, 87, 0.25);
+  color-scheme: light;
+}

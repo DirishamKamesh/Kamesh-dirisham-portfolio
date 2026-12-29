@@ -61,7 +61,7 @@ export default async function ProjectCaseStudyPage({ params }: WorkPageProps) {
   const { prev, next } = getAdjacentProjects(project.slug);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+    <div className="app-shell">
       <SiteHeader />
       <ProjectDetailView project={project} prevProject={prev} nextProject={next} />
       <SiteFooter />
