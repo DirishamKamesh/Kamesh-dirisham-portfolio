@@ -3,11 +3,11 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import {
-  Atom,
-  Layers,
-  FileCode2,
+  Code2,
   Palette,
-  Sparkles,
+  Braces,
+  Atom,
+  GitBranch,
   Terminal,
   CheckCircle2,
 } from 'lucide-react';
@@ -20,16 +20,16 @@ const TOOLKIT_ICONS: Record<
   FrontendToolkitItem['id'],
   React.ComponentType<{ className?: string }>
 > = {
+  html5: Code2,
+  css3: Palette,
+  javascript: Braces,
   react: Atom,
-  nextjs: Layers,
-  typescript: FileCode2,
-  tailwindcss: Palette,
-  'framer-motion': Sparkles,
+  git: GitBranch,
 };
 
 export function TechStackSection() {
   const prefersReducedMotion = useReducedMotionPref();
-  const [activeId, setActiveId] = useState<FrontendToolkitItem['id']>('react');
+  const [activeId, setActiveId] = useState<FrontendToolkitItem['id']>('html5');
 
   const activeItem =
     frontendToolkitItems.find((item) => item.id === activeId) ??
@@ -53,7 +53,7 @@ export function TechStackSection() {
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#E63946] tracking-wide">
               <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>FRONTEND TOOLKIT // CORE ARCHITECTURE</span>
+              <span>02. FRONTEND TOOLKIT · CORE ARCHITECTURE</span>
             </div>
             <h2
               id="tech-stack-heading"
@@ -62,24 +62,24 @@ export function TechStackSection() {
               Core Frontend Tech Stack
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-              The primary five-technology toolkit powering my interactive web
-              applications, spatial node-graph visualizers, and responsive
-              editorial interfaces.
+              The core web technologies and version control tools I use to build
+              responsive user interfaces and collaborate on software projects.
             </p>
           </div>
 
           {/* Active Toolkit Status Readout */}
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-4 py-3 flex items-center gap-3 self-start lg:self-auto">
-            <span
-              className="w-2 h-2 rounded-full bg-[#E63946] shrink-0"
-              aria-hidden="true"
-            />
+          <div
+            aria-live="polite"
+            className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-4 py-3 flex items-center gap-3 self-start lg:self-auto"
+          >
             <div className="text-xs font-mono">
               <span className="text-[var(--text-secondary)]">SELECTED SPEC: </span>
               <span className="text-[var(--text-primary)] font-semibold">
                 {activeItem.name}
               </span>
-              <span className="text-[#457B9D] ml-2">[{activeItem.badge}]</span>
+              <span className="text-[var(--accent-technical)] ml-2">
+                · {activeItem.badge}
+              </span>
             </div>
           </div>
         </ScrollReveal>
@@ -90,28 +90,22 @@ export function TechStackSection() {
           aria-label="Core frontend technologies"
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5"
         >
-          {frontendToolkitItems.map((item, idx) => {
-            const IconComponent = TOOLKIT_ICONS[item.id];
+          {frontendToolkitItems.map((item) => {
+            const IconComponent = TOOLKIT_ICONS[item.id] ?? Code2;
             const isSelected = activeId === item.id;
 
             return (
               <motion.article
                 key={item.id}
                 role="listitem"
-                initial={
-                  prefersReducedMotion ? false : { opacity: 0, y: 18 }
-                }
-                whileInView={
-                  prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
-                }
-                viewport={{ once: true, margin: '-40px' }}
+                initial={false}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.4,
-                  delay: prefersReducedMotion ? 0 : idx * 0.06,
-                  ease: [0.22, 1, 0.36, 1],
+                  duration: 0.25,
+                  ease: [0.16, 1, 0.3, 1],
                 }}
                 whileHover={
-                  prefersReducedMotion ? undefined : { y: -4 }
+                  prefersReducedMotion ? undefined : { y: -3 }
                 }
                 onClick={() => {
                   soundController.playSubtleTick(560);
@@ -129,10 +123,10 @@ export function TechStackSection() {
                   }
                 }}
                 aria-label={`${item.name} — ${item.role}`}
-                className={`group relative bg-[var(--bg-surface)] border transition-all duration-200 p-6 flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8DADC] ${
+                className={`group relative bg-[var(--bg-surface)] border transition-all duration-200 p-6 flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] ${
                   isSelected
-                    ? 'border-[var(--border-strong)] shadow-[0_12px_32px_rgba(6,13,22,0.32)]'
-                    : 'border-[var(--border-subtle)] hover:border-[var(--border-strong)] shadow-[0_6px_20px_rgba(6,13,22,0.16)]'
+                    ? 'border-[var(--border-strong)] card-elevation-strong'
+                    : 'border-[var(--border-subtle)] hover:border-[var(--border-strong)] card-elevation'
                 }`}
               >
                 {/* Top Accent Line */}
@@ -146,39 +140,35 @@ export function TechStackSection() {
                 />
 
                 <div className="space-y-5">
-                  {/* Top Index + Badge */}
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-mono font-semibold text-[#E63946] tabular-nums">
+                  {/* Top Index + Unboxed Metadata */}
+                  <div className="flex items-center justify-between gap-2 text-xs font-mono">
+                    <span className="font-semibold text-[#E63946] tabular-nums">
                       {item.index}
                     </span>
-                    <span className="text-[11px] font-mono text-[var(--text-secondary)] px-2 py-0.5 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] truncate">
+                    <span className="text-[11px] text-[var(--text-secondary)] truncate">
                       {item.badge}
                     </span>
                   </div>
 
-                  {/* Icon Badge Box */}
-                  <div className="relative w-14 h-14 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] group-hover:border-[#457B9D] flex items-center justify-center transition-colors">
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 blueprint-grid opacity-40"
-                    />
+                  {/* Icon Box */}
+                  <div className="relative w-12 h-12 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] group-hover:border-[var(--border-strong)] flex items-center justify-center transition-colors">
                     <IconComponent
-                      className={`relative w-7 h-7 transition-transform duration-300 group-hover:scale-110 ${
+                      className={`relative w-6 h-6 transition-transform duration-200 group-hover:scale-105 ${
                         item.accentColor === '#E63946'
                           ? 'text-[#E63946]'
                           : item.accentColor === '#457B9D'
-                            ? 'text-[#457B9D]'
-                            : 'text-[var(--text-primary)]'
+                            ? 'text-[var(--accent-technical)]'
+                            : 'text-[var(--text-accent)]'
                       }`}
                     />
                   </div>
 
                   {/* Title & Engineering Role */}
-                  <div className="space-y-1.5">
-                    <h3 className="font-display text-xl font-bold text-[var(--text-primary)] tracking-tight flex items-center justify-between gap-2">
-                      <span>{item.name}</span>
+                  <div className="space-y-1">
+                    <h3 className="font-display text-xl font-bold text-[var(--text-primary)] tracking-tight">
+                      {item.name}
                     </h3>
-                    <p className="text-xs font-mono font-medium text-[#457B9D]">
+                    <p className="text-xs font-mono font-medium text-[var(--accent-technical)]">
                       {item.role}
                     </p>
                   </div>
@@ -189,8 +179,8 @@ export function TechStackSection() {
                   </p>
                 </div>
 
-                {/* Verified Project Usage Footer */}
-                <div className="pt-5 mt-6 border-t border-[var(--border-subtle)] space-y-2">
+                {/* Verified Project Usage Footer (Unboxed Metadata) */}
+                <div className="pt-4 mt-5 border-t border-[var(--border-subtle)] space-y-1.5">
                   <div className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--text-secondary)]">
                     <CheckCircle2
                       className="w-3.5 h-3.5 text-[#E63946] shrink-0"
@@ -198,16 +188,9 @@ export function TechStackSection() {
                     />
                     <span>Verified in builds:</span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {item.verifiedIn.map((project) => (
-                      <span
-                        key={project}
-                        className="text-[11px] font-mono px-2 py-0.5 bg-[var(--bg-canvas)] text-[var(--text-primary)] border border-[var(--border-subtle)]"
-                      >
-                        {project}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="text-[11px] font-mono text-[var(--text-primary)] leading-relaxed">
+                    {item.verifiedIn.join(' · ')}
+                  </p>
                 </div>
               </motion.article>
             );

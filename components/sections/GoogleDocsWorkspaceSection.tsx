@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 import type { User } from 'firebase/auth';
 import {
   FileText,
@@ -25,7 +25,11 @@ import {
   getAccessToken,
   logout,
 } from '@/lib/googleWorkspaceAuth';
-import { profileData } from '@/data/profile';
+import {
+  profileData,
+  RESUME_PDF_URL,
+  RESUME_PDF_FILENAME,
+} from '@/data/profile';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import { soundController } from '@/lib/sound';
 
@@ -53,106 +57,65 @@ interface PendingMutation {
 
 const DOSSIER_TEMPLATES = {
   officialResume: {
-    title: 'Dirisham Kamesh — Resume (Software Engineering Intern Candidate)',
+    title: 'Dirisham Kamesh — Frontend Developer Intern Resume',
     content: `DIRISHAM KAMESH
-Computer Science Engineering Student | Software Engineering Intern Candidate
-Visakhapatnam, Andhra Pradesh, India | kameshdirisham@gmail.com
-github.com/DirishamKamesh | linkedin.com/in/dirishamkamesh | leetcode.com/u/Kamesh_1/ | codechef.com/users/kaamesh_1
+Frontend Developer Intern Candidate
+Visakhapatnam, India | ${profileData.contact.email} | kameshdirisham.vercel.app
+GitHub: ${profileData.contact.githubUrl} | LinkedIn: ${profileData.contact.linkedinUrl}
 
-PROFESSIONAL SUMMARY
-Computer Science Engineering student at Vignan, Duvvada, with project experience developing web applications for codebase exploration, student collaboration, faculty workflows, healthcare management, and task tracking. Familiar with C, C++, Java, Python, JavaScript, HTML, CSS, React, and Node.js, with ongoing practice in Data Structures and Algorithms. Seeking a software engineering internship to apply programming skills, build practical solutions, and strengthen problem-solving through hands-on work.
-
-TECHNICAL SKILLS
-Programming: C, C++, Java, Python, JavaScript, TypeScript
-Frontend: HTML5, CSS3, React.js, Vite
-Backend: Node.js, Express.js
-Computer Science & Tools: Data Structures and Algorithms (DSA), AST parsing, Git, GitHub
-
-TECHNICAL PROJECTS
-RepoRiddle - Interactive Codebase Riddles | TypeScript, Node.js, Express.js (https://github.com/DirishamKamesh/Repo-Riddlle-)
-• Built a GitHub codebase ingestion workflow with SHA-based caching, vendor-file filtering, and AST-based import-graph parsing.
-• Created interactive engineering challenges that guide users through codebase investigation and verify solutions using pinned code evidence.
-
-HackMate - Hackathon Collaboration & Skill-Matching Platform | JavaScript, HTML5, CSS3, Vite (https://github.com/DirishamKamesh/HackMate)
-• Developed a student networking platform with role-compatibility scoring to help match hackathon teammates by skills and roles.
-• Created interfaces for browsing project ideas, participating in community discussions, and forming teams.
-
-CareSync - Smart Hospital Management System | JavaScript, HTML5, CSS3 (https://github.com/DirishamKamesh/Caresync)
-• Designed role-specific interfaces for administrators, doctors, and patients to manage appointments and digital records.
-• Implemented client-side prescription PDF generation with embedded QR codes to support digital-document verification.
-
-FacuLynk - Faculty Workflow Support Portal | JavaScript, HTML5, CSS3, Node.js (https://github.com/DirishamKamesh/FacuLynk)
-• Built a centralized web portal to organize faculty workflows, departmental scheduling, and academic communication.
-• Developed structured UI views and backend services to organize faculty tasks and support coordination.
-
-Tasky - Real-Time Task Management System | React.js, JavaScript, Vite (https://github.com/DirishamKamesh/Tasky)
-• Built a responsive task-management application with modular React components, interactive state management, and real-time task tracking.
-• Designed workflow dashboards for organizing priorities, categorizing tasks, and tracking project milestones.
+PROFILE
+${profileData.heroSupportingCopy}
 
 EDUCATION
-Vignan - Duvvada, Andhra Pradesh, India
-Computer Science Engineering Student (Expected Graduation: 2029)
+Expected ${profileData.education.expectedGraduation} — ${profileData.education.degree} in ${profileData.education.field}
+${profileData.education.institution} · Duvvada, Visakhapatnam
+
+SKILLS
+Frontend: HTML5 · CSS3 · JavaScript · React.js
+Programming Languages: JavaScript · Java · C · C++ · Python
+Tools & CS Fundamentals: Git · GitHub · Data Structures & Algorithms (Arrays, Strings, Searching, Sorting)
+
+TECHNICAL PROJECTS
+HackMate — Hackathon Collaboration & Skill-Matching Platform (Live Web App)
+Live Demo: https://hackmatev1.netlify.app | GitHub: https://github.com/DirishamKamesh/HackMate
+Technologies: HTML5, CSS3, JavaScript
+• Developed a student networking and team-formation web application featuring role-compatibility scoring to match hackathon teammates by skills and roles.
+• Built responsive frontend interfaces for browsing project ideas, participating in community discussions, and organizing hackathon teams.
+
+Repo-Riddle — Interactive Codebase Exploration Platform (In Progress)
+GitHub: https://github.com/DirishamKamesh/Repo-Riddlle-
+Technologies: React, TypeScript, Vite, Node.js, Express
+• Built a GitHub codebase ingestion workflow with SHA-based caching, vendor-file filtering, and import-graph parsing to map repository dependencies.
+• Created interactive engineering challenges and a workspace interface that guide users through codebase investigation and verify solutions against pinned code evidence.
 
 CERTIFICATION
-PGDCA (Post Graduate Diploma in Computer Applications)
-Coursework: C, C++, Java, Python, and Microsoft Office
+Completed — Post Graduate Diploma in Computer Applications (PGDCA)
+Coursework: C, C++, Java, Python
 
 ACHIEVEMENTS
-Participated in five hackathons, gaining experience in collaborative problem-solving and project development.`,
+Hackathons — Participated in 5 Hackathons
+Collaborated in teams to build and present functional software prototypes under time constraints.`,
   },
-  recruiter: {
-    title: 'Dirisham Kamesh — Engineering Candidate Dossier (2026)',
-    content: `CANDIDATE TECHNICAL DOSSIER
-Name: ${profileData.fullName}
-Academic Program: ${profileData.education.degree} in ${profileData.education.field} (${profileData.education.institution})
-Expected Graduation: ${profileData.education.expectedGraduation}
-Location: ${profileData.location.display}
+  candidateNotes: {
+    title: 'Dirisham Kamesh — Frontend Intern Evaluation Notes',
+    content: `INTERNSHIP CANDIDATE EVALUATION SHEET
+Candidate: ${profileData.fullName}
+Target Role: Frontend Developer Internship
+Education: ${profileData.education.summary}
+Email: ${profileData.contact.email}
+GitHub: ${profileData.contact.githubUrl}
+LinkedIn: ${profileData.contact.linkedinUrl}
+LeetCode: ${profileData.contact.leetcodeUrl}
+CodeChef: ${profileData.contact.codechefUrl}
 
-CONTACT & VERIFIED PROFILES
-- Email: ${profileData.contact.email}
-- GitHub: ${profileData.contact.githubUrl}
-- LinkedIn: ${profileData.contact.linkedinUrl}
-- LeetCode: ${profileData.contact.leetcodeUrl}
-- CodeChef: ${profileData.contact.codechefUrl}
+KEY PROJECTS
+1. HackMate (Live Web App) — HTML5, CSS3, JavaScript
+2. Repo-Riddle (In Progress) — React, TypeScript, Vite, Node.js, Express
 
-TECHNICAL SKILLS SUMMARY
-- Programming: C, C++, Java, Python, JavaScript, TypeScript
-- Frontend: HTML5, CSS3, React.js, Next.js, Tailwind CSS, Vite
-- Backend: Node.js, Express.js
-- Computer Science & Tools: Data Structures & Algorithms (DSA), AST parsing, Git, GitHub
-
-KEY TECHNICAL PROJECTS (FROM VERIFIED RESUME)
-1. RepoRiddle — Interactive Codebase Riddles (TypeScript, Node.js, Express.js)
-2. HackMate — Hackathon Collaboration & Skill-Matching Platform (JavaScript, HTML5, CSS3, Vite)
-3. CareSync — Smart Hospital Management System (JavaScript, HTML5, CSS3, QR Prescription PDFs)
-4. FacuLynk — Faculty Workflow Support Portal (JavaScript, HTML5, CSS3, Node.js)
-5. Tasky — Real-Time Task Management System (React.js, JavaScript, Vite)
-
-CERTIFICATION & ACHIEVEMENTS
-- PGDCA (Post Graduate Diploma in Computer Applications) — C, C++, Java, Python, Microsoft Office
-- Participated in five hackathons, gaining experience in collaborative problem-solving and project development.
-
-RECRUITER EVALUATION NOTES
-- [Add interview or technical evaluation notes below]`,
-  },
-  projectBrief: {
-    title: 'Project Collaboration Brief — Dirisham Kamesh',
-    content: `PROJECT INQUIRY & TECHNICAL SPECIFICATION BRIEF
-Prepared with: ${profileData.fullName} (${profileData.contact.email})
-
-1. PROJECT OVERVIEW & OBJECTIVES
-- Project Name: 
-- Core Problem / Goal: 
-- Target Audience: 
-
-2. TECHNICAL ARCHITECTURE & DELIVERABLES
-- Preferred Stack: React / Next.js / TypeScript / Tailwind CSS
-- Interactive UI or Visualization Requirements: 
-- Backend / API Integration Needs: 
-
-3. TIMELINE & MILESTONES
-- Target Kickoff: 
-- Key Review Checkpoints: `,
+INTERVIEW NOTES
+- Role / Team:
+- Strengths observed:
+- Follow-up questions:`,
   },
 };
 
@@ -173,7 +136,8 @@ export function GoogleDocsWorkspaceSection() {
   const [docContent, setDocContent] = useState<string>(
     DOSSIER_TEMPLATES.officialResume.content
   );
-  const [showPdfPreview, setShowPdfPreview] = useState<boolean>(true);
+  const [showPdfPreview, setShowPdfPreview] = useState<boolean>(false);
+  const [showWorkspacePanel, setShowWorkspacePanel] = useState<boolean>(false);
 
   const [pendingMutation, setPendingMutation] =
     useState<PendingMutation | null>(null);
@@ -183,6 +147,49 @@ export function GoogleDocsWorkspaceSection() {
     text: string;
     link?: string;
   } | null>(null);
+
+  const confirmModalRef = useRef<HTMLDivElement | null>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
+
+  const closeConfirmModal = useCallback(() => {
+    setPendingMutation(null);
+    requestAnimationFrame(() => {
+      lastFocusedRef.current?.focus();
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!pendingMutation) return;
+
+    const modalEl = confirmModalRef.current;
+    const focusableSelectors = 'button:not([disabled]), a[href]';
+    const focusable = modalEl
+      ? Array.from(modalEl.querySelectorAll<HTMLElement>(focusableSelectors))
+      : [];
+    if (focusable.length > 0) {
+      focusable[0].focus();
+    }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !isMutating) {
+        e.preventDefault();
+        closeConfirmModal();
+      } else if (e.key === 'Tab' && focusable.length > 0) {
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [pendingMutation, isMutating, closeConfirmModal]);
 
   const fetchRecentDocs = useCallback(async (accessToken?: string | null) => {
     const tokenToUse = accessToken ?? (await getAccessToken());
@@ -224,6 +231,7 @@ export function GoogleDocsWorkspaceSection() {
       (authedUser, accessToken) => {
         setUser(authedUser);
         setNeedsAuth(false);
+        setShowWorkspacePanel(true);
         fetchRecentDocs(accessToken);
       },
       () => {
@@ -243,6 +251,7 @@ export function GoogleDocsWorkspaceSection() {
       if (result) {
         setUser(result.user);
         setNeedsAuth(false);
+        setShowWorkspacePanel(true);
         await fetchRecentDocs(result.accessToken);
       }
     } catch (err) {
@@ -304,6 +313,11 @@ export function GoogleDocsWorkspaceSection() {
     }
   };
 
+  const openMutationConfirm = (mutation: PendingMutation) => {
+    lastFocusedRef.current = document.activeElement as HTMLElement | null;
+    setPendingMutation(mutation);
+  };
+
   const requestCreateDocument = () => {
     soundController.playSubtleTick(560);
     if (!docTitle.trim()) {
@@ -313,7 +327,7 @@ export function GoogleDocsWorkspaceSection() {
       });
       return;
     }
-    setPendingMutation({
+    openMutationConfirm({
       type: 'create',
       title: docTitle.trim(),
       content: docContent,
@@ -322,9 +336,9 @@ export function GoogleDocsWorkspaceSection() {
 
   const requestUploadResumePdf = () => {
     soundController.playSubtleTick(580);
-    setPendingMutation({
+    openMutationConfirm({
       type: 'uploadResumePdf',
-      title: 'Dirisham_Kamesh_Resume.pdf',
+      title: RESUME_PDF_FILENAME,
       content: DOSSIER_TEMPLATES.officialResume.content,
     });
   };
@@ -339,7 +353,7 @@ export function GoogleDocsWorkspaceSection() {
       });
       return;
     }
-    setPendingMutation({
+    openMutationConfirm({
       type: 'append',
       title: selectedDoc.title,
       content: docContent,
@@ -352,7 +366,7 @@ export function GoogleDocsWorkspaceSection() {
     if (!pendingMutation) return;
     const token = await getAccessToken();
     if (!token) {
-      setPendingMutation(null);
+      closeConfirmModal();
       setNeedsAuth(true);
       return;
     }
@@ -377,7 +391,7 @@ export function GoogleDocsWorkspaceSection() {
 
       if (res.status === 401) {
         setNeedsAuth(true);
-        setPendingMutation(null);
+        closeConfirmModal();
         return;
       }
 
@@ -389,7 +403,7 @@ export function GoogleDocsWorkspaceSection() {
       if (pendingMutation.type === 'uploadResumePdf') {
         setStatusMessage({
           type: 'success',
-          text: `Uploaded "${pendingMutation.title}" directly to your Google Drive.`,
+          text: `Uploaded "${pendingMutation.title}" to your Google Drive.`,
           link: data.webViewLink,
         });
       } else if (pendingMutation.type === 'create') {
@@ -420,7 +434,7 @@ export function GoogleDocsWorkspaceSection() {
       setStatusMessage({ type: 'error', text: message });
     } finally {
       setIsMutating(false);
-      setPendingMutation(null);
+      closeConfirmModal();
     }
   };
 
@@ -428,307 +442,169 @@ export function GoogleDocsWorkspaceSection() {
     <section
       id="google-docs-workspace"
       aria-labelledby="google-docs-heading"
-      className="bg-[var(--bg-canvas)] border-b border-[var(--border-subtle)] py-20 sm:py-24 scroll-mt-20 transition-colors duration-300"
+      className="bg-[var(--bg-canvas)] border-b border-[var(--border-subtle)] py-16 sm:py-24 scroll-mt-20 transition-colors duration-300"
     >
-      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
-        {/* Section Heading */}
-        <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[var(--border-subtle)]">
-          <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#E63946] tracking-wide">
-              <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>GOOGLE WORKSPACE INTEGRATION // RESUME PDF, DOCS &amp; DRIVE</span>
-            </div>
-            <h2
-              id="google-docs-heading"
-              className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)] tracking-tight text-balance"
-            >
-              Official Resume PDF &amp; Google Docs Studio
-            </h2>
-            <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-              View or download Dirisham Kamesh&apos;s verified 1-page Resume PDF
-              directly below, or connect your Google account to save the PDF to
-              Google Drive and export an editable Google Doc version.
-            </p>
-          </div>
-
-          {/* Connection Status / User Badge */}
-          <div className="flex items-center gap-3 self-start lg:self-auto">
-            {!needsAuth && user ? (
-              <div className="flex items-center gap-3 bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-4 py-2.5">
-                <div className="text-xs font-mono">
-                  <span className="text-[var(--text-secondary)] block">
-                    CONNECTED AS
-                  </span>
-                  <span className="text-[var(--text-primary)] font-semibold">
-                    {user.email || user.displayName || 'Google Workspace User'}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-[var(--text-secondary)] hover:text-[#E63946] border border-[var(--border-subtle)] hover:border-[#E63946] transition-colors cursor-pointer"
-                >
-                  <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Sign Out</span>
-                </button>
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+        {/* Compact Resume PDF Card (Collapsed Preview by Default) */}
+        <ScrollReveal className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 sm:p-8 space-y-6 card-elevation">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#E63946] tracking-wide">
+                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>RESUME PDF &amp; OPTIONAL GOOGLE WORKSPACE EXPORT</span>
               </div>
-            ) : (
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--text-secondary)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] px-3.5 py-2">
-                <ShieldCheck
-                  className="w-4 h-4 text-[#A8DADC]"
-                  aria-hidden="true"
-                />
-                <span>OAuth 2.0 Client-Side Token Flow</span>
-              </div>
-            )}
-          </div>
-        </ScrollReveal>
-
-        {/* Attached Official Resume PDF Showcase & Embedded Viewer */}
-        <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 sm:p-8 space-y-6 shadow-[0_8px_28px_rgba(6,13,22,0.2)]">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[var(--border-subtle)]">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-xs font-mono text-[#A8DADC] font-semibold">
-                <FileText className="w-4 h-4 text-[#E63946]" aria-hidden="true" />
-                <span>ATTACHED RESUME PDF · DIRISHAM_KAMESH_RESUME.PDF (1 PAGE)</span>
-              </div>
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
-                Dirisham Kamesh — Computer Science Engineering Student | Software Engineering Intern Candidate
-              </h3>
-              <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
-                Includes Professional Summary, Technical Skills (C, C++, Java, Python, JS/TS, React, Node.js, DSA), 5 Technical Projects (RepoRiddle, HackMate, CareSync, FacuLynk, Tasky), PGDCA Certification, and 5 Hackathons.
+              <h2
+                id="google-docs-heading"
+                className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)] tracking-tight"
+              >
+                Dirisham Kamesh — Frontend Developer Intern Resume
+              </h2>
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                1-page verified PDF covering HTML5, CSS3, JavaScript, React.js,
+                Java, C, C++, Python, Git/GitHub, DSA fundamentals, HackMate,
+                Repo-Riddle, PGDCA certification, and 5 hackathons. Phone contact
+                is included inside the PDF only.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href={RESUME_PDF_URL}
+                download={RESUME_PDF_FILENAME}
+                onClick={() => soundController.playSubtleTick(600)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-mono font-semibold bg-[#E63946] text-[#F1FAEE] hover:bg-[var(--accent-primary)] hover:text-[var(--accent-primary-fg)] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Download Resume PDF</span>
+              </a>
+
               <button
                 type="button"
+                aria-pressed={showPdfPreview}
                 onClick={() => {
                   soundController.playSubtleTick(540);
                   setShowPdfPreview((prev) => !prev);
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-semibold bg-[var(--bg-canvas)] text-[var(--text-primary)] border border-[#457B9D] hover:border-[#A8DADC] hover:text-[#A8DADC] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-semibold bg-[var(--bg-canvas)] text-[var(--text-primary)] border border-[var(--border-strong)] hover:border-[var(--focus-ring)] hover:text-[var(--text-accent)] transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
               >
                 {showPdfPreview ? (
                   <>
                     <EyeOff className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Hide PDF Preview</span>
+                    <span>Hide Preview</span>
                   </>
                 ) : (
                   <>
                     <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Preview PDF Inline</span>
+                    <span>Preview PDF</span>
                   </>
                 )}
               </button>
 
               <a
-                href="/Dirisham_Kamesh_Resume.pdf"
-                download="Dirisham_Kamesh_Resume.pdf"
-                onClick={() => soundController.playSubtleTick(600)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-semibold bg-[#E63946] text-[#F1FAEE] hover:bg-[#d62f3c] transition-colors"
-              >
-                <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Download PDF</span>
-              </a>
-
-              <a
-                href="/Dirisham_Kamesh_Resume.pdf"
+                href={RESUME_PDF_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => soundController.playSubtleTick(540)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-mono font-semibold bg-[var(--bg-canvas)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[#A8DADC] hover:text-[#A8DADC] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-mono font-semibold bg-[var(--bg-canvas)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] hover:text-[var(--text-accent)] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
               >
-                <span>Open PDF in New Tab</span>
+                <span>Open Tab</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
           </div>
 
+          {/* Lazy-Loaded Embedded PDF Preview */}
           {showPdfPreview && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* Embedded Native PDF Frame */}
-              <div className="lg:col-span-7 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] overflow-hidden">
-                <div className="px-4 py-2.5 border-b border-[var(--border-subtle)] flex items-center justify-between text-xs font-mono text-[var(--text-secondary)]">
-                  <span>LIVE PDF VIEWER // /Dirisham_Kamesh_Resume.pdf</span>
-                  <span className="text-[#A8DADC]">1 PAGE · VERIFIED</span>
-                </div>
-                <iframe
-                  src="/Dirisham_Kamesh_Resume.pdf#view=FitH"
-                  title="Dirisham Kamesh Official Resume PDF"
-                  className="w-full h-[560px] bg-white"
-                />
+            <div className="bg-[var(--bg-canvas)] border border-[var(--border-subtle)] overflow-hidden">
+              <div className="px-4 py-2.5 border-b border-[var(--border-subtle)] flex items-center justify-between text-xs font-mono text-[var(--text-secondary)]">
+                <span>INLINE PDF PREVIEW · {RESUME_PDF_FILENAME}</span>
+                <span className="text-[var(--text-accent)] font-semibold">
+                  1 PAGE
+                </span>
               </div>
-
-              {/* Verbatim Structured Summary from Uploaded PDF */}
-              <div className="lg:col-span-5 bg-[var(--bg-canvas)] border border-[var(--border-subtle)] p-5 space-y-4 max-h-[602px] overflow-y-auto">
-                <div className="border-b border-[var(--border-subtle)] pb-3">
-                  <p className="text-xs font-mono text-[#E63946] font-semibold">
-                    VERBATIM PDF TRANSCRIPT &amp; LINKS
-                  </p>
-                  <h4 className="font-display text-lg font-bold text-[var(--text-primary)] mt-0.5">
-                    DIRISHAM KAMESH
-                  </h4>
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    Computer Science Engineering Student | Software Engineering Intern Candidate
-                  </p>
-                </div>
-
-                <div className="space-y-2 text-xs">
-                  <p className="font-mono font-semibold text-[#A8DADC]">
-                    TECHNICAL SKILLS
-                  </p>
-                  <ul className="space-y-1 text-[var(--text-secondary)]">
-                    <li>
-                      <strong className="text-[var(--text-primary)]">Programming:</strong> C, C++, Java, Python, JavaScript, TypeScript
-                    </li>
-                    <li>
-                      <strong className="text-[var(--text-primary)]">Frontend:</strong> HTML5, CSS3, React.js, Vite
-                    </li>
-                    <li>
-                      <strong className="text-[var(--text-primary)]">Backend:</strong> Node.js, Express.js
-                    </li>
-                    <li>
-                      <strong className="text-[var(--text-primary)]">CS &amp; Tools:</strong> Data Structures and Algorithms (DSA), AST parsing, Git, GitHub
-                    </li>
-                  </ul>
-                </div>
-
-                <div className="space-y-2.5 text-xs border-t border-[var(--border-subtle)] pt-3">
-                  <p className="font-mono font-semibold text-[#A8DADC]">
-                    TECHNICAL PROJECTS (5)
-                  </p>
-                  <div className="space-y-2 text-[var(--text-secondary)]">
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <strong className="text-[var(--text-primary)]">
-                          1. RepoRiddle — Interactive Codebase Riddles
-                        </strong>
-                        <a
-                          href="https://github.com/DirishamKamesh/Repo-Riddlle-"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-mono text-[11px] text-[#A8DADC] hover:underline shrink-0"
-                        >
-                          Repository ↗
-                        </a>
-                      </div>
-                      <p className="text-[11px] mt-0.5">
-                        TypeScript, Node.js, Express.js · SHA-based caching, vendor-file filtering, AST import-graph parsing &amp; pinned code evidence challenges.
-                      </p>
-                    </div>
-
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <strong className="text-[var(--text-primary)]">
-                          2. HackMate — Hackathon Collaboration Platform
-                        </strong>
-                        <a
-                          href="https://github.com/DirishamKamesh/HackMate"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-mono text-[11px] text-[#A8DADC] hover:underline shrink-0"
-                        >
-                          Repository ↗
-                        </a>
-                      </div>
-                      <p className="text-[11px] mt-0.5">
-                        JavaScript, HTML5, CSS3, Vite · Role-compatibility scoring to match hackathon teammates by skills and roles.
-                      </p>
-                    </div>
-
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <strong className="text-[var(--text-primary)]">
-                          3. CareSync — Smart Hospital Management System
-                        </strong>
-                        <a
-                          href="https://github.com/DirishamKamesh/Caresync"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-mono text-[11px] text-[#A8DADC] hover:underline shrink-0"
-                        >
-                          Repository ↗
-                        </a>
-                      </div>
-                      <p className="text-[11px] mt-0.5">
-                        JavaScript, HTML5, CSS3 · Role-specific portals for admins, doctors, and patients with QR-embedded prescription PDF generation.
-                      </p>
-                    </div>
-
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <strong className="text-[var(--text-primary)]">
-                          4. FacuLynk — Faculty Workflow Support Portal
-                        </strong>
-                        <a
-                          href="https://github.com/DirishamKamesh/FacuLynk"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-mono text-[11px] text-[#A8DADC] hover:underline shrink-0"
-                        >
-                          Repository ↗
-                        </a>
-                      </div>
-                      <p className="text-[11px] mt-0.5">
-                        JavaScript, HTML5, CSS3, Node.js · Centralized web portal organizing faculty workflows, departmental scheduling, and academic communication.
-                      </p>
-                    </div>
-
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <strong className="text-[var(--text-primary)]">
-                          5. Tasky — Real-Time Task Management System
-                        </strong>
-                        <a
-                          href="https://github.com/DirishamKamesh/Tasky"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-mono text-[11px] text-[#A8DADC] hover:underline shrink-0"
-                        >
-                          Repository ↗
-                        </a>
-                      </div>
-                      <p className="text-[11px] mt-0.5">
-                        React.js, JavaScript, Vite · Modular React components, interactive state management, and workflow dashboards for tracking milestones.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-1.5 text-xs border-t border-[var(--border-subtle)] pt-3">
-                  <p className="font-mono font-semibold text-[#A8DADC]">
-                    EDUCATION, CERTIFICATION &amp; ACHIEVEMENTS
-                  </p>
-                  <p className="text-[var(--text-secondary)]">
-                    <strong className="text-[var(--text-primary)]">Vignan, Duvvada:</strong> Computer Science Engineering Student
-                  </p>
-                  <p className="text-[var(--text-secondary)]">
-                    <strong className="text-[var(--text-primary)]">PGDCA:</strong> Post Graduate Diploma in Computer Applications (C, C++, Java, Python, Microsoft Office)
-                  </p>
-                  <p className="text-[var(--text-secondary)]">
-                    <strong className="text-[var(--text-primary)]">Hackathons:</strong> Participated in five hackathons, gaining experience in collaborative problem-solving and project development.
-                  </p>
-                </div>
-              </div>
+              <iframe
+                src={`${RESUME_PDF_URL}#view=FitH`}
+                title="Dirisham Kamesh Frontend Developer Intern Resume PDF"
+                loading="lazy"
+                className="w-full h-[560px] bg-white"
+              />
             </div>
           )}
-        </div>
+
+          {/* Compact Toggle Bar for Optional Google Docs / Drive Integration */}
+          <div className="pt-5 border-t border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start gap-2.5 text-xs text-[var(--text-secondary)]">
+              <ShieldCheck
+                className="w-4 h-4 text-[var(--text-accent)] shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <span>
+                <strong className="text-[var(--text-primary)]">
+                  Optional Google Workspace tools:
+                </strong>{' '}
+                Sign in only if you want to save this Resume PDF directly to your
+                Google Drive or export an editable Google Doc copy.
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              {!needsAuth && user ? (
+                <>
+                  <span className="text-xs font-mono text-[var(--text-primary)] font-semibold">
+                    {user.email || user.displayName || 'Connected'}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono text-[var(--text-secondary)] hover:text-[#E63946] border border-[var(--border-subtle)] hover:border-[#E63946] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+                  >
+                    <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Sign Out</span>
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleLogin}
+                  disabled={isLoggingIn}
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[var(--accent-primary)] text-[var(--accent-primary-fg)] hover:bg-[#E63946] hover:text-[#F1FAEE] font-mono font-semibold text-xs transition-colors cursor-pointer disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+                >
+                  <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>
+                    {isLoggingIn ? 'Connecting...' : 'Sign in with Google'}
+                  </span>
+                </button>
+              )}
+
+              {!needsAuth && user && (
+                <button
+                  type="button"
+                  aria-pressed={showWorkspacePanel}
+                  onClick={() => setShowWorkspacePanel((prev) => !prev)}
+                  className="px-3 py-1.5 text-xs font-mono border border-[var(--border-strong)] text-[var(--text-primary)] hover:text-[var(--text-accent)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+                >
+                  {showWorkspacePanel ? 'Hide Studio' : 'Open Studio'}
+                </button>
+              )}
+            </div>
+          </div>
+        </ScrollReveal>
 
         {/* Status Notification Banner */}
         {statusMessage && (
           <div
             role="status"
+            aria-live="polite"
             className={`p-4 border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
               statusMessage.type === 'success'
-                ? 'bg-[var(--bg-surface)] border-[#A8DADC] text-[var(--text-primary)]'
+                ? 'bg-[var(--bg-surface)] border-[var(--text-accent)] text-[var(--text-primary)]'
                 : 'bg-[var(--bg-surface)] border-[#E63946] text-[var(--text-primary)]'
             }`}
           >
             <div className="flex items-center gap-2.5 text-sm">
               {statusMessage.type === 'success' ? (
                 <CheckCircle2
-                  className="w-4 h-4 text-[#A8DADC] shrink-0"
+                  className="w-4 h-4 text-[var(--text-accent)] shrink-0"
                   aria-hidden="true"
                 />
               ) : (
@@ -744,7 +620,7 @@ export function GoogleDocsWorkspaceSection() {
                 href={statusMessage.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#A8DADC] hover:underline shrink-0"
+                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[var(--text-accent)] hover:underline shrink-0"
               >
                 <span>Open in Google Workspace</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -753,47 +629,16 @@ export function GoogleDocsWorkspaceSection() {
           </div>
         )}
 
-        {/* Unauthenticated State */}
-        {needsAuth ? (
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-            <div className="space-y-3 max-w-xl">
-              <p className="text-xs font-mono font-semibold text-[#A8DADC] uppercase tracking-wider">
-                EXPORT RESUME PDF TO GOOGLE DRIVE &amp; GOOGLE DOCS
-              </p>
-              <h3 className="font-display text-2xl font-bold text-[var(--text-primary)]">
-                Sign in with Google to save this Resume PDF to your Drive or Docs
-              </h3>
-              <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                With your permission, you can upload{' '}
-                <code className="text-[#A8DADC]">Dirisham_Kamesh_Resume.pdf</code>{' '}
-                directly to your Google Drive, generate an editable Google Doc
-                from the resume text, or inspect your recent Google Docs inside
-                this workspace.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleLogin}
-              disabled={isLoggingIn}
-              className="gsi-material-button inline-flex items-center gap-3 px-6 py-3.5 bg-[#F1FAEE] text-[#0D1929] hover:bg-[#A8DADC] font-medium text-sm transition-colors cursor-pointer disabled:opacity-60 shrink-0 shadow-[0_6px_20px_rgba(6,13,22,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8DADC]"
-            >
-              <LogIn className="w-4 h-4 text-[#1D3557]" aria-hidden="true" />
-              <span className="gsi-material-button-contents font-semibold">
-                {isLoggingIn ? 'Connecting to Google...' : 'Sign in with Google'}
-              </span>
-            </button>
-          </div>
-        ) : (
-          /* Authenticated Two-Column Studio */
+        {/* Authenticated Two-Column Studio */}
+        {!needsAuth && user && showWorkspacePanel && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            {/* Left Column: Recent Google Docs Browser + Document Reader (5 cols) */}
+            {/* Left Column: Recent Google Docs Browser + Document Reader */}
             <div className="lg:col-span-5 space-y-6">
               <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 space-y-5">
                 <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-4">
                   <div className="flex items-center gap-2">
                     <FolderOpen
-                      className="w-4 h-4 text-[#A8DADC]"
+                      className="w-4 h-4 text-[var(--text-accent)]"
                       aria-hidden="true"
                     />
                     <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
@@ -822,8 +667,8 @@ export function GoogleDocsWorkspaceSection() {
                   </p>
                 ) : files.length === 0 ? (
                   <p className="text-xs text-[var(--text-secondary)] py-4">
-                    No Google Docs found yet. Use the studio on the right to
-                    export the Official Resume or create your first Dossier!
+                    No Google Docs found yet. Use the composer to export the
+                    resume or evaluation notes.
                   </p>
                 ) : (
                   <ul className="space-y-2 max-h-72 overflow-y-auto pr-1">
@@ -834,8 +679,8 @@ export function GoogleDocsWorkspaceSection() {
                           <div
                             className={`p-3 border transition-colors flex items-center justify-between gap-2 ${
                               isSelected
-                                ? 'bg-[var(--bg-elevated)] border-[#A8DADC]'
-                                : 'bg-[var(--bg-canvas)] border-[var(--border-subtle)] hover:border-[#457B9D]'
+                                ? 'bg-[var(--bg-elevated)] border-[var(--text-accent)]'
+                                : 'bg-[var(--bg-canvas)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]'
                             }`}
                           >
                             <button
@@ -861,7 +706,7 @@ export function GoogleDocsWorkspaceSection() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`Open ${file.name} in Google Docs`}
-                                className="p-1.5 text-[var(--text-secondary)] hover:text-[#A8DADC] shrink-0"
+                                className="p-1.5 text-[var(--text-secondary)] hover:text-[var(--text-accent)] shrink-0"
                               >
                                 <ExternalLink
                                   className="w-3.5 h-3.5"
@@ -881,14 +726,14 @@ export function GoogleDocsWorkspaceSection() {
               <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 space-y-4">
                 <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
                   <span className="text-xs font-mono font-semibold text-[#E63946]">
-                    DOCUMENT CONTENT INSPECTOR
+                    DOCUMENT INSPECTOR
                   </span>
                   {selectedDoc && (
                     <a
                       href={`https://docs.google.com/document/d/${selectedDoc.documentId}/edit`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-mono text-[#A8DADC] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-mono text-[var(--text-accent)] hover:underline"
                     >
                       <span>Open in Docs</span>
                       <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -898,7 +743,7 @@ export function GoogleDocsWorkspaceSection() {
 
                 {isLoadingDoc ? (
                   <p className="text-xs font-mono text-[var(--text-secondary)] py-6">
-                    Reading document structure via Google Docs API...
+                    Reading document content...
                   </p>
                 ) : selectedDoc ? (
                   <div className="space-y-3">
@@ -913,25 +758,24 @@ export function GoogleDocsWorkspaceSection() {
                 ) : (
                   <p className="text-xs text-[var(--text-secondary)] py-4">
                     Select any document from the list above to read its text
-                    content via the Google Docs API.
+                    content.
                   </p>
                 )}
               </div>
             </div>
 
-            {/* Right Column: Resume PDF & Dossier Composer (7 cols) */}
+            {/* Right Column: Resume PDF & Evaluation Composer */}
             <div className="lg:col-span-7 bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 sm:p-8 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-5">
                 <div>
                   <span className="text-xs font-mono font-semibold text-[#E63946] block">
-                    CREATE GOOGLE DOC OR UPLOAD PDF TO DRIVE
+                    CREATE DOC OR UPLOAD PDF TO DRIVE
                   </span>
                   <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">
-                    Export Resume PDF or Dossier to Google Workspace
+                    Export Resume to Google Workspace
                   </h3>
                 </div>
 
-                {/* Preset Switchers */}
                 <div className="flex flex-wrap gap-2">
                   <button
                     type="button"
@@ -942,29 +786,18 @@ export function GoogleDocsWorkspaceSection() {
                     }}
                     className="px-3 py-1.5 text-xs font-mono bg-[#E63946] text-[#F1FAEE] font-semibold cursor-pointer transition-colors"
                   >
-                    Load Official Resume (PDF)
+                    Load Resume Template
                   </button>
                   <button
                     type="button"
                     onClick={() => {
                       soundController.playSubtleTick(520);
-                      setDocTitle(DOSSIER_TEMPLATES.recruiter.title);
-                      setDocContent(DOSSIER_TEMPLATES.recruiter.content);
+                      setDocTitle(DOSSIER_TEMPLATES.candidateNotes.title);
+                      setDocContent(DOSSIER_TEMPLATES.candidateNotes.content);
                     }}
-                    className="px-3 py-1.5 text-xs font-mono bg-[var(--bg-canvas)] border border-[var(--border-subtle)] hover:border-[#A8DADC] text-[var(--text-primary)] cursor-pointer transition-colors"
+                    className="px-3 py-1.5 text-xs font-mono bg-[var(--bg-canvas)] border border-[var(--border-subtle)] hover:border-[var(--focus-ring)] text-[var(--text-primary)] cursor-pointer transition-colors"
                   >
-                    Load Recruiter Dossier
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundController.playSubtleTick(520);
-                      setDocTitle(DOSSIER_TEMPLATES.projectBrief.title);
-                      setDocContent(DOSSIER_TEMPLATES.projectBrief.content);
-                    }}
-                    className="px-3 py-1.5 text-xs font-mono bg-[var(--bg-canvas)] border border-[var(--border-subtle)] hover:border-[#A8DADC] text-[var(--text-primary)] cursor-pointer transition-colors"
-                  >
-                    Load Project Brief
+                    Load Evaluation Notes
                   </button>
                 </div>
               </div>
@@ -983,7 +816,7 @@ export function GoogleDocsWorkspaceSection() {
                     value={docTitle}
                     onChange={(e) => setDocTitle(e.target.value)}
                     placeholder="Enter Google Document title..."
-                    className="w-full px-3.5 py-2.5 text-sm bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#A8DADC]"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--focus-ring)]"
                   />
                 </div>
 
@@ -992,15 +825,15 @@ export function GoogleDocsWorkspaceSection() {
                     htmlFor="gdoc-content-textarea"
                     className="block text-xs font-mono font-semibold text-[var(--text-secondary)]"
                   >
-                    DOCUMENT BODY / RESUME CONTENT TO INSERT
+                    DOCUMENT BODY
                   </label>
                   <textarea
                     id="gdoc-content-textarea"
-                    rows={12}
+                    rows={10}
                     value={docContent}
                     onChange={(e) => setDocContent(e.target.value)}
                     placeholder="Write or customize the document body..."
-                    className="w-full px-3.5 py-3 text-xs font-mono leading-relaxed bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[#A8DADC]"
+                    className="w-full px-3.5 py-3 text-xs font-mono leading-relaxed bg-[var(--bg-canvas)] border border-[var(--border-subtle)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--focus-ring)]"
                   />
                 </div>
               </div>
@@ -1008,30 +841,30 @@ export function GoogleDocsWorkspaceSection() {
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                 <p className="text-xs text-[var(--text-secondary)]">
                   You will be asked to confirm before any file is uploaded or
-                  created in your Google Drive.
+                  written.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={requestUploadResumePdf}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-semibold border border-[#A8DADC] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[#E63946] hover:text-[#A8DADC] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-semibold border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[#E63946] hover:text-[var(--text-accent)] transition-colors cursor-pointer"
                   >
                     <UploadCloud
-                      className="w-4 h-4 text-[#A8DADC]"
+                      className="w-4 h-4 text-[var(--text-accent)]"
                       aria-hidden="true"
                     />
-                    <span>Upload Resume PDF to Drive</span>
+                    <span>Upload Resume PDF</span>
                   </button>
 
                   {selectedDoc && (
                     <button
                       type="button"
                       onClick={requestAppendToSelected}
-                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-semibold border border-[#A8DADC] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-mono font-semibold border border-[var(--border-strong)] text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
                     >
                       <FilePlus2
-                        className="w-4 h-4 text-[#A8DADC]"
+                        className="w-4 h-4 text-[var(--text-accent)]"
                         aria-hidden="true"
                       />
                       <span>
@@ -1055,18 +888,25 @@ export function GoogleDocsWorkspaceSection() {
         )}
       </div>
 
-      {/* Mandatory Explicit Confirmation Modal for Mutating Operations */}
+      {/* Confirmation Modal for Google Drive / Docs Write Operations */}
       {pendingMutation && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="confirm-docs-mutation-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--bg-overlay)] backdrop-blur-sm p-4"
+          onClick={() => {
+            if (!isMutating) closeConfirmModal();
+          }}
         >
-          <div className="bg-[var(--bg-surface)] border border-[var(--border-strong)] max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl">
+          <div
+            ref={confirmModalRef}
+            onClick={(e) => e.stopPropagation()}
+            className="bg-[var(--bg-surface)] border border-[var(--border-strong)] max-w-lg w-full p-6 sm:p-8 space-y-5 shadow-2xl"
+          >
             <div className="flex items-center gap-2.5 text-[#E63946] text-xs font-mono font-semibold">
               <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>CONFIRM GOOGLE WORKSPACE WRITE OPERATION</span>
+              <span>CONFIRM GOOGLE WORKSPACE WRITE</span>
             </div>
 
             <h3
@@ -1074,26 +914,26 @@ export function GoogleDocsWorkspaceSection() {
               className="font-display text-xl font-bold text-[var(--text-primary)]"
             >
               {pendingMutation.type === 'uploadResumePdf'
-                ? `Upload "${pendingMutation.title}" to your Google Drive?`
+                ? `Upload "${pendingMutation.title}" to Google Drive?`
                 : pendingMutation.type === 'create'
-                  ? `Create new Google Doc "${pendingMutation.title}"?`
+                  ? `Create Google Doc "${pendingMutation.title}"?`
                   : `Append text to "${pendingMutation.targetDocName}"?`}
             </h3>
 
             <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
               {pendingMutation.type === 'uploadResumePdf'
-                ? `This will upload the official 1-page PDF file (${pendingMutation.title}) directly to your Google Drive.`
+                ? `This will upload the updated 1-page Frontend Developer Intern Resume PDF to your Google Drive.`
                 : pendingMutation.type === 'create'
-                  ? `This will create a new Google Document titled "${pendingMutation.title}" in your Google Drive and populate it with ${pendingMutation.content.length} characters of text.`
-                  : `This will append ${pendingMutation.content.length} characters to the end of your existing Google Document "${pendingMutation.targetDocName}".`}
+                  ? `This will create a new Google Document titled "${pendingMutation.title}" in your Google Drive with ${pendingMutation.content.length} characters.`
+                  : `This will append ${pendingMutation.content.length} characters to "${pendingMutation.targetDocName}".`}
             </p>
 
             <div className="flex items-center justify-end gap-3 pt-3 border-t border-[var(--border-subtle)]">
               <button
                 type="button"
                 disabled={isMutating}
-                onClick={() => setPendingMutation(null)}
-                className="px-4 py-2 text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] cursor-pointer"
+                onClick={closeConfirmModal}
+                className="px-4 py-2 text-xs font-mono text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)] cursor-pointer disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -1104,7 +944,7 @@ export function GoogleDocsWorkspaceSection() {
                 className="px-5 py-2 text-xs font-mono font-semibold bg-[#E63946] text-[#F1FAEE] hover:bg-[#d62f3c] cursor-pointer disabled:opacity-50"
               >
                 {isMutating
-                  ? 'Saving to Google Workspace...'
+                  ? 'Saving...'
                   : pendingMutation.type === 'uploadResumePdf'
                     ? 'Confirm & Upload PDF'
                     : pendingMutation.type === 'create'

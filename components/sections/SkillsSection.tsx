@@ -10,8 +10,7 @@ type FilterTier = 'All Tiers' | SkillTier;
 const TIER_FILTERS: FilterTier[] = [
   'All Tiers',
   'Used in projects',
-  'Working knowledge',
-  'Currently learning',
+  'Coursework & DSA',
 ];
 
 export function SkillsSection() {
@@ -34,12 +33,12 @@ export function SkillsSection() {
               id="skills-heading"
               className="font-display text-3xl sm:text-4xl font-bold text-[var(--text-primary)] tracking-tight text-balance"
             >
-              Grouped by practical project evidence rather than arbitrary percentages.
+              Technical skills &amp; engineering foundations.
             </h2>
             <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-              To help internship recruiters and engineering leads evaluate my current standing
-              honestly, every technology is categorized by whether it is actively used in
-              shipped repositories, part of my working knowledge, or an area of ongoing study.
+              Grouped into Frontend, Programming Languages, and Tools &amp; CS
+              Fundamentals—separating technologies applied in shipped projects
+              from coursework and regular DSA practice.
             </p>
           </div>
 
@@ -55,11 +54,12 @@ export function SkillsSection() {
                 <button
                   key={tier}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => {
                     soundController.playSubtleTick(520);
                     setSelectedTier(tier);
                   }}
-                  className={`px-3 py-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8DADC] ${
+                  className={`px-3 py-2 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] ${
                     active
                       ? 'bg-[var(--accent-primary)] text-[var(--accent-primary-fg)] font-semibold'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
@@ -85,7 +85,7 @@ export function SkillsSection() {
             return (
               <div
                 key={group.id}
-                className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 sm:p-8 flex flex-col justify-between space-y-6 shadow-[0_8px_28px_rgba(6,13,22,0.2)]"
+                className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 sm:p-8 flex flex-col justify-between space-y-6 card-elevation"
               >
                 <div className="space-y-3 border-b border-[var(--border-subtle)] pb-5">
                   <div className="flex items-center justify-between text-xs font-mono text-[var(--text-secondary)]">
@@ -117,9 +117,7 @@ export function SkillsSection() {
                           className={`text-[11px] font-mono font-semibold whitespace-nowrap shrink-0 ${
                             skill.tier === 'Used in projects'
                               ? 'text-[#E63946]'
-                              : skill.tier === 'Working knowledge'
-                                ? 'text-[var(--text-primary)]'
-                                : 'text-[#457B9D]'
+                              : 'text-[var(--accent-technical)]'
                           }`}
                         >
                           {skill.tier}

@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = (
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.APP_URL ||
-    'http://localhost:3000'
+    'https://kameshdirisham.vercel.app'
   ).replace(/\/$/, '');
 
   const projectRoutes = featuredProjects.map((project) => ({

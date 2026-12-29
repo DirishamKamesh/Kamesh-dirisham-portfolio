@@ -15,6 +15,7 @@ export interface ProfileConfig {
     degree: string;
     field: string;
     institution: string;
+    institutionShort: string;
     currentYear: string;
     expectedGraduation: number;
     summary: string;
@@ -36,15 +37,20 @@ export interface ProfileConfig {
   };
   resume: {
     available: boolean;
-    url: string | null;
-    fileName?: string;
+    url: string;
+    fileName: string;
     statusNote: string;
   };
   certifications: {
     title: string;
+    status: string;
     coursework: string;
   }[];
-  achievements: string[];
+  achievements: {
+    label: string;
+    title: string;
+    detail: string;
+  }[];
   siteUrl: string;
   aboutNarrative: {
     lead: string;
@@ -59,27 +65,34 @@ export interface ProfileConfig {
   }[];
 }
 
+export const RESUME_PDF_URL =
+  '/assets/aistudio/Dirisham_Kamesh___Frontend_Developer_Intern_Resume__1__9dca12ff.pdf';
+export const RESUME_PDF_FILENAME =
+  'Dirisham_Kamesh_Frontend_Developer_Intern_Resume.pdf';
+
 export const profileData: ProfileConfig = {
   fullName: 'Dirisham Kamesh',
   initials: 'DK',
-  roleTitle: 'Frontend Developer & UI Engineer',
-  positioning: 'Frontend Developer · UI Engineering · Software Engineering Intern Candidate',
-  heroHeadline: 'I build digital experiences with a point of view.',
+  roleTitle: 'Frontend Developer Intern Candidate',
+  positioning: 'Frontend Development · React.js & JavaScript · CS Undergraduate',
+  heroHeadline: 'Clean interfaces engineered for real-world software.',
   heroSupportingCopy:
-    "I'm a Computer Science Engineering student at Vignan, Duvvada focused on building expressive, responsive web applications for codebase exploration, student collaboration, faculty workflows, healthcare management, and task tracking. Seeking software engineering internships and selective freelance collaborations.",
+    "Computer Science Engineering undergraduate at Vignan's Institute of Information Technology building responsive web applications with HTML5, CSS3, JavaScript, and React.js, supported by foundational Data Structures and Algorithms in Java and C. Seeking a paid Frontend Developer Internship to contribute clean UI code and build production software.",
   location: {
-    city: 'Visakhapatnam (Vizag)',
+    city: 'Visakhapatnam',
     state: 'Andhra Pradesh',
     country: 'India',
     display: 'Visakhapatnam, Andhra Pradesh, India',
   },
   education: {
     degree: 'B.Tech',
-    field: 'Computer Science & Engineering',
-    institution: 'Vignan, Duvvada',
-    currentYear: 'Second Year Undergraduate',
+    field: 'Computer Science and Engineering',
+    institution: "Vignan's Institute of Information Technology (VIIT)",
+    institutionShort: 'VIIT · Duvvada, Visakhapatnam',
+    currentYear: 'Undergraduate',
     expectedGraduation: 2029,
-    summary: 'Second-year B.Tech student at Vignan, Duvvada · Expected graduation 2029',
+    summary:
+      "B.Tech CSE, Vignan's Institute of Information Technology (VIIT) · Expected 2029",
   },
   contact: {
     email: 'kameshdirisham@gmail.com',
@@ -98,77 +111,83 @@ export const profileData: ProfileConfig = {
   },
   resume: {
     available: true,
-    url: '/Dirisham_Kamesh_Resume.pdf',
-    fileName: 'Dirisham_Kamesh_Resume.pdf',
+    url: RESUME_PDF_URL,
+    fileName: RESUME_PDF_FILENAME,
     statusNote:
-      'Verified 1-page resume covering C, C++, Java, Python, JavaScript, TypeScript, React.js, Node.js, technical projects (RepoRiddle, HackMate, CareSync, FacuLynk, Tasky), PGDCA certification, and five hackathons.',
+      'Updated 1-page Frontend Developer Intern resume covering HTML5, CSS3, JavaScript, React.js, Java, C, C++, Python, Git/GitHub, DSA fundamentals, HackMate, Repo-Riddle, PGDCA certification, and 5 hackathons.',
   },
   certifications: [
     {
-      title: 'PGDCA (Post Graduate Diploma in Computer Applications)',
-      coursework: 'C, C++, Java, Python, and Microsoft Office',
+      title: 'Post Graduate Diploma in Computer Applications (PGDCA)',
+      status: 'Completed',
+      coursework: 'C, C++, Java, Python',
     },
   ],
   achievements: [
-    'Participated in five hackathons, gaining experience in collaborative problem-solving and project development.',
+    {
+      label: 'Hackathons',
+      title: 'Participated in 5 Hackathons',
+      detail:
+        'Collaborated in teams to build and present functional software prototypes under time constraints.',
+    },
   ],
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || '',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://kameshdirisham.vercel.app',
   aboutNarrative: {
-    lead: 'Bridging expressive interface design with disciplined software engineering.',
+    lead: 'Building responsive frontend interfaces grounded in computer science fundamentals.',
     paragraphs: [
-      'I am currently pursuing my B.Tech in Computer Science Engineering at Vignan, Duvvada in Visakhapatnam (Class of 2029). My primary focus is frontend development and UI engineering—developing web applications for codebase exploration, student collaboration, faculty workflows, healthcare management, and task tracking.',
-      'Rather than treating frontend work as surface decoration, I care about how component structure, state predictability, typography, and motion work together. Across my personal and hackathon projects, I work with React, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Vite, Node.js, and Express.',
-      'Alongside web development, I hold a Post Graduate Diploma in Computer Applications (PGDCA) and regularly practice Data Structures and Algorithms in C, C++, Java, and Python on LeetCode and CodeChef, having participated in five hackathons to sharpen collaborative problem-solving.',
+      "I am a Computer Science and Engineering undergraduate at Vignan's Institute of Information Technology (VIIT) in Duvvada, Visakhapatnam (Expected 2029). I focus on building responsive web applications with HTML5, CSS3, JavaScript, and React.js—and am seeking a paid Frontend Developer Internship to contribute clean UI code to production software.",
+      'Through projects like HackMate (a live hackathon collaboration and role-compatibility platform) and Repo-Riddle (an interactive codebase exploration workspace), I focus on clear component structure, maintainable state management, responsive layouts, and accessible interactions.',
+      'Beyond frontend engineering, I hold a Post Graduate Diploma in Computer Applications (PGDCA) covering C, C++, Java, and Python, practice foundational Data Structures and Algorithms (Arrays, Strings, Searching, Sorting) on LeetCode and CodeChef, and have participated in 5 hackathons.',
     ],
     longTermDirection: [
-      'Frontend Architecture & Interactive UI Systems',
-      'Full-Stack Web Engineering (React, TypeScript, Node.js, Express)',
-      'Data Structures, Algorithms & Competitive Programming (C, C++, Java, Python)',
-      'Applied AI/ML Integration & Product Engineering',
+      'Production Frontend Engineering (HTML5, CSS3, JavaScript, React.js)',
+      'Component Architecture & Responsive UI Systems',
+      'Data Structures & Algorithms (Arrays, Strings, Searching, Sorting)',
+      'Collaborative Software Delivery & Codebase Exploration Tools',
     ],
   },
   engineeringProcess: [
     {
       step: '01',
-      title: 'Understand the goal and constraints',
+      title: 'Understand the problem and user flow',
       summary:
-        'Clarify the core user workflow, target devices, content hierarchy, and technical boundaries before writing component code.',
-      deliverable: 'Scope definition & user flow map',
+        'Clarify core user requirements, target devices, content hierarchy, and technical constraints before writing UI code.',
+      deliverable: 'Scope & user flow notes',
     },
     {
       step: '02',
-      title: 'Plan the interface and structure',
+      title: 'Plan the layout and component structure',
       summary:
-        'Establish typographic scale, layout grids, route structures, and data schemas so content and presentation stay cleanly separated.',
-      deliverable: 'Component hierarchy & design tokens',
+        'Define typographic scale, responsive grid rules, design tokens, and component boundaries so logic and UI stay maintainable.',
+      deliverable: 'Component hierarchy & tokens',
     },
     {
       step: '03',
-      title: 'Implement reusable components',
+      title: 'Build modular, semantic interfaces',
       summary:
-        'Build semantic, modular React and TypeScript components with clear props, resilient empty states, and predictable state management.',
-      deliverable: 'Typed UI primitives & views',
+        'Implement clean HTML5, CSS3, JavaScript, and React components with predictable state, clear props, and resilient empty states.',
+      deliverable: 'Reusable UI components',
     },
     {
       step: '04',
-      title: 'Add meaningful interactions',
+      title: 'Add purposeful feedback and interactions',
       summary:
-        'Layer purposeful transitions, scroll choreography, and tactile feedback using compositor-friendly properties and reduced-motion fallbacks.',
-      deliverable: 'Cohesive motion & state feedback',
+        'Layer clear hover, focus, active, and transition states with reduced-motion support rather than distracting decoration.',
+      deliverable: 'Interactive state feedback',
     },
     {
       step: '05',
-      title: 'Test responsive behavior and accessibility',
+      title: 'Check responsiveness and accessibility',
       summary:
-        'Verify layouts from 360px mobile viewports to wide desktops, checking keyboard navigation, focus rings, contrast, and form validation.',
-      deliverable: 'Cross-viewport & WCAG verification',
+        'Test across narrow mobile viewports through wide desktops, verifying keyboard navigation, focus rings, contrast, and validation.',
+      deliverable: 'Responsive & WCAG check',
     },
     {
       step: '06',
-      title: 'Refine and deliver',
+      title: 'Review, refine, and ship',
       summary:
-        'Audit bundle discipline, remove dead code, verify production builds, and document setup and deployment steps clearly.',
-      deliverable: 'Production-ready build & documentation',
+        'Remove dead code, verify production builds, double-check Git history and documentation, and deliver clean pull-ready code.',
+      deliverable: 'Verified build & README',
     },
   ],
 };

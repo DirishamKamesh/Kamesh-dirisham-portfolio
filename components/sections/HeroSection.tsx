@@ -62,7 +62,7 @@ export function HeroSection() {
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--text-secondary)]">
             <span>PORTFOLIO · FRONTEND &amp; UI ENGINEERING</span>
             <span className="tabular-nums text-[var(--text-primary)] font-semibold">
-              VIGNAN, DUVVADA · B.TECH CSE &apos;29
+              VIIT, DUVVADA · B.TECH CSE &apos;29
             </span>
           </div>
           <div className="relative h-[1px] w-full bg-[var(--border-subtle)] overflow-hidden">
@@ -109,7 +109,7 @@ export function HeroSection() {
                 <span aria-hidden="true" className="text-[#457B9D]">
                   ·
                 </span>
-                <span>Internships &amp; Select Freelance</span>
+                <span>Seeking Paid Frontend Internship</span>
               </motion.div>
 
               {/* Signature Syne Display Introduction with Split Clip-Path Curtain + 3D Perspective Fold + Focus-Blur Resolve */}
@@ -309,14 +309,14 @@ export function HeroSection() {
                   </Link>
                 </Magnetic>
 
-                {/* Secondary Outlined Button: Discuss a project */}
+                {/* Secondary Outlined Button: Get in touch */}
                 <Magnetic strength={0.2}>
                   <Link
                     href="#contact"
                     onClick={() => soundController.playSubtleTick(540)}
                     className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[#E63946] hover:text-[#E63946] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E63946]"
                   >
-                    <span>Discuss a project</span>
+                    <span>Get in touch</span>
                   </Link>
                 </Magnetic>
 
@@ -328,7 +328,7 @@ export function HeroSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => soundController.playSubtleTick(580)}
-                      className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-mono font-semibold border border-[#457B9D] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[#A8DADC] hover:text-[#A8DADC] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8DADC]"
+                      className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-mono font-semibold border border-[var(--border-strong)] bg-[var(--bg-canvas)] text-[var(--text-primary)] hover:border-[#E63946] hover:text-[#E63946] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--focus-ring)]"
                     >
                       <FileText className="w-4 h-4 text-[#E63946]" aria-hidden="true" />
                       <span>Resume (PDF)</span>
@@ -339,7 +339,7 @@ export function HeroSection() {
               </div>
 
               {/* Verified Social & Direct Contact Strip */}
-              <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs font-mono">
+              <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-x-3.5 gap-y-2.5 text-xs font-mono">
                 <span className="font-semibold text-[var(--text-primary)]">
                   DIRECT PROFILES:
                 </span>
@@ -349,14 +349,14 @@ export function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => soundController.playSubtleTick(520)}
-                  className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[#A8DADC] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8DADC]"
+                  className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-accent)] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                 >
-                  <Github className="w-3.5 h-3.5 text-[#A8DADC]" aria-hidden="true" />
+                  <Github className="w-3.5 h-3.5 text-[var(--text-accent)]" aria-hidden="true" />
                   <span>@{profileData.contact.githubUsername}</span>
                   <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                 </a>
 
-                <span aria-hidden="true" className="text-[#457B9D]">
+                <span aria-hidden="true" className="text-[var(--border-strong)]">
                   /
                 </span>
 
@@ -365,14 +365,14 @@ export function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => soundController.playSubtleTick(520)}
-                  className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[#A8DADC] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8DADC]"
+                  className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-accent)] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                 >
-                  <Linkedin className="w-3.5 h-3.5 text-[#A8DADC]" aria-hidden="true" />
+                  <Linkedin className="w-3.5 h-3.5 text-[var(--text-accent)]" aria-hidden="true" />
                   <span>{profileData.contact.linkedinHandle}</span>
                   <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                 </a>
 
-                <span aria-hidden="true" className="text-[#457B9D]">
+                <span aria-hidden="true" className="text-[var(--border-strong)]">
                   /
                 </span>
 
@@ -381,14 +381,14 @@ export function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => soundController.playSubtleTick(520)}
-                  className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[#A8DADC] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8DADC]"
+                  className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-accent)] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                 >
                   <Code2 className="w-3.5 h-3.5 text-[#E63946]" aria-hidden="true" />
                   <span>LeetCode (@{profileData.contact.leetcodeHandle})</span>
                   <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                 </a>
 
-                <span aria-hidden="true" className="text-[#457B9D]">
+                <span aria-hidden="true" className="text-[var(--border-strong)]">
                   /
                 </span>
 
@@ -397,14 +397,14 @@ export function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => soundController.playSubtleTick(520)}
-                  className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[#A8DADC] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8DADC]"
+                  className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-accent)] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                 >
-                  <Terminal className="w-3.5 h-3.5 text-[#A8DADC]" aria-hidden="true" />
+                  <Terminal className="w-3.5 h-3.5 text-[var(--text-accent)]" aria-hidden="true" />
                   <span>CodeChef (@{profileData.contact.codechefHandle})</span>
                   <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                 </a>
 
-                <span aria-hidden="true" className="text-[#457B9D]">
+                <span aria-hidden="true" className="text-[var(--border-strong)]">
                   /
                 </span>
 
@@ -413,23 +413,23 @@ export function HeroSection() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => soundController.playSubtleTick(520)}
-                  className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[#A8DADC] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8DADC]"
+                  className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-accent)] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                 >
                   <Instagram className="w-3.5 h-3.5 text-[#E63946]" aria-hidden="true" />
                   <span>@{profileData.contact.instagramHandle}</span>
                   <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
                 </a>
 
-                <span aria-hidden="true" className="text-[#457B9D]">
+                <span aria-hidden="true" className="text-[var(--border-strong)]">
                   /
                 </span>
 
                 <a
                   href={`mailto:${profileData.contact.email}`}
                   onClick={() => soundController.playSubtleTick(520)}
-                  className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[#A8DADC] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8DADC]"
+                  className="inline-flex items-center gap-1.5 text-[var(--text-secondary)] hover:text-[var(--text-accent)] transition-colors break-all sm:break-normal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#A8DADC]" aria-hidden="true" />
+                  <Mail className="w-3.5 h-3.5 text-[var(--text-accent)] shrink-0" aria-hidden="true" />
                   <span>{profileData.contact.email}</span>
                 </a>
               </div>
@@ -468,42 +468,42 @@ export function HeroSection() {
         {/* Full-Width Verified Coordinates Row Below the Hero Split */}
         <div className="mt-10 pt-8 border-t border-[var(--border-subtle)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           <div className="space-y-1">
-            <p className="text-xs font-mono text-[#457B9D]">01. EDUCATION</p>
+            <p className="text-xs font-mono text-[var(--accent-technical)]">01. EDUCATION</p>
             <p className="text-sm font-semibold text-[var(--text-primary)] tabular-nums">
-              B.Tech CSE · Vignan, Duvvada (&apos;29)
+              B.Tech CSE · VIIT, Duvvada (&apos;29)
             </p>
             <p className="text-xs text-[var(--text-secondary)]">
-              Second-year undergraduate
+              Vignan&apos;s Institute of Info. Tech.
             </p>
           </div>
 
           <div className="space-y-1">
-            <p className="text-xs font-mono text-[#457B9D]">02. LOCATION</p>
+            <p className="text-xs font-mono text-[var(--accent-technical)]">02. LOCATION</p>
             <p className="text-sm font-semibold text-[var(--text-primary)]">
-              Visakhapatnam (Vizag), India
+              Visakhapatnam, India
             </p>
             <p className="text-xs text-[var(--text-secondary)]">
-              Andhra Pradesh · Remote &amp; Hybrid
+              Andhra Pradesh · Remote &amp; On-site
             </p>
           </div>
 
           <div className="space-y-1">
-            <p className="text-xs font-mono text-[#457B9D]">03. CORE STACK</p>
+            <p className="text-xs font-mono text-[var(--accent-technical)]">03. CORE STACK</p>
             <p className="text-sm font-semibold text-[#E63946]">
-              React 19 · TypeScript · Python/Flask
+              HTML5 · CSS3 · JavaScript · React.js
             </p>
             <p className="text-xs text-[var(--text-secondary)]">
-              Tailwind CSS, @xyflow/react, Recharts
+              DSA in Java &amp; C · Git &amp; GitHub
             </p>
           </div>
 
           <div className="space-y-1">
-            <p className="text-xs font-mono text-[#457B9D]">04. AVAILABILITY</p>
+            <p className="text-xs font-mono text-[var(--accent-technical)]">04. FOCUS</p>
             <p className="text-sm font-semibold text-[var(--text-primary)]">
-              Internships &amp; Select Freelance
+              Frontend Developer Internships
             </p>
             <p className="text-xs text-[var(--text-secondary)]">
-              Public GitHub repos &amp; UI simulations
+              5 Hackathons · PGDCA Certified
             </p>
           </div>
         </div>
@@ -516,7 +516,7 @@ export function HeroSection() {
       >
         <div className="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-[var(--text-primary)]">
           <span className="font-semibold">
-            01 REPO-RIDDLE (FLAGSHIP) · 02 CARESYNC · 03 FACULYNK · 04 READY-MAP
+            01 HACKMATE (LIVE WEB APP) · 02 REPO-RIDDLE (IN PROGRESS)
           </span>
           <span className="hidden sm:inline text-[var(--text-secondary)]">
             PUBLIC REPOSITORIES · INTERACTIVE UI SIMULATIONS

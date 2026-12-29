@@ -33,32 +33,34 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: 'Dirisham Kamesh — Frontend Developer & UI Engineer',
+  metadataBase: new URL(profileData.siteUrl),
+  title: 'Dirisham Kamesh — Frontend Developer Intern Candidate',
   description:
-    'Personal portfolio of Dirisham Kamesh, a computer science undergraduate at Vignan, Duvvada specializing in frontend engineering, interactive web interfaces, and React applications.',
+    "Portfolio of Dirisham Kamesh, B.Tech Computer Science undergraduate at Vignan's Institute of Information Technology building responsive web applications with HTML5, CSS3, JavaScript, and React.js.",
   icons: {
     icon: '/favicon.svg',
   },
   openGraph: {
-    title: 'Dirisham Kamesh — Frontend Developer & UI Engineer',
+    title: 'Dirisham Kamesh — Frontend Developer Intern Candidate',
     description:
-      'Personal portfolio of Dirisham Kamesh, a computer science undergraduate at Vignan, Duvvada specializing in frontend engineering, interactive web interfaces, and React applications.',
+      "Portfolio of Dirisham Kamesh, B.Tech Computer Science undergraduate at Vignan's Institute of Information Technology building responsive web applications with HTML5, CSS3, JavaScript, and React.js.",
     type: 'website',
     siteName: 'Dirisham Kamesh Portfolio',
+    url: profileData.siteUrl,
     images: [
       {
         url: '/og-image.svg',
         width: 1200,
         height: 630,
-        alt: 'Dirisham Kamesh — Frontend Developer & UI Engineer',
+        alt: 'Dirisham Kamesh — Frontend Developer Intern Candidate',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dirisham Kamesh — Frontend Developer & UI Engineer',
+    title: 'Dirisham Kamesh — Frontend Developer Intern Candidate',
     description:
-      'Personal portfolio of Dirisham Kamesh, a computer science undergraduate at Vignan, Duvvada specializing in frontend engineering, interactive web interfaces, and React applications.',
+      "Portfolio of Dirisham Kamesh, B.Tech Computer Science undergraduate at Vignan's Institute of Information Technology building responsive web applications with HTML5, CSS3, JavaScript, and React.js.",
     images: ['/og-image.svg'],
   },
 };
@@ -73,6 +75,7 @@ export default function RootLayout({
     '@type': 'Person',
     name: profileData.fullName,
     jobTitle: profileData.roleTitle,
+    url: profileData.siteUrl,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Visakhapatnam',
@@ -98,6 +101,8 @@ export default function RootLayout({
       var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
       document.documentElement.setAttribute('data-theme', theme);
       document.documentElement.style.colorScheme = theme;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#0D1929' : '#F1FAEE');
     } catch (e) {}
   `;
 

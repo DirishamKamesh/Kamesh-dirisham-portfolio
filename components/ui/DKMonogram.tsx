@@ -211,8 +211,9 @@ export function DKMonogram({ size = 'sm', className = '' }: DKMonogramProps) {
             <button
               key={layer}
               type="button"
+              aria-pressed={activeLayer === layer}
               onClick={() => setActiveLayer(layer)}
-              className={`px-2.5 py-1 text-xs font-mono transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-2.5 py-1 text-xs font-mono transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] ${
                 activeLayer === layer
                   ? 'bg-[#E63946] text-[#F1FAEE] font-semibold'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'

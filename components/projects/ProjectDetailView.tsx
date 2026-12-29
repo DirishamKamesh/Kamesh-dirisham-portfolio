@@ -36,7 +36,7 @@ export function ProjectDetailView({
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border-subtle)] pb-6">
             <Link
               href="/#work"
-              className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[#A8DADC] hover:text-[var(--text-primary)] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-[var(--text-accent)] hover:text-[var(--text-primary)] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Back to Selected Work</span>
@@ -46,21 +46,21 @@ export function ProjectDetailView({
               <span className="text-[#E63946] font-semibold tabular-nums">
                 CASE STUDY {project.index}
               </span>
-              <span aria-hidden="true" className="text-[#457B9D]">
+              <span aria-hidden="true" className="text-[var(--accent-technical)]">
                 ·
               </span>
               <span>{project.category}</span>
-              <span aria-hidden="true" className="text-[#457B9D]">
+              <span aria-hidden="true" className="text-[var(--accent-technical)]">
                 ·
               </span>
-              <span className="text-[#A8DADC]">{project.statusLabel}</span>
+              <span className="text-[var(--text-accent)]">{project.statusLabel}</span>
             </div>
           </div>
 
           {/* Title & Primary Links */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8 space-y-3">
-              <p className="text-xs font-mono font-semibold text-[#A8DADC]">
+              <p className="text-xs font-mono font-semibold text-[var(--text-accent)]">
                 {project.subtitle}
               </p>
               <h1
@@ -80,15 +80,18 @@ export function ProjectDetailView({
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold bg-[var(--accent-primary)] text-[var(--accent-primary-fg)] hover:bg-[#F1FAEE] hover:text-[#0D1929] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8DADC]"
+                  className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold bg-[var(--accent-primary)] text-[var(--accent-primary-fg)] hover:bg-[#E63946] hover:text-[#F1FAEE] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                 >
                   <span>Inspect Source on GitHub</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               ) : (
-                <span className="inline-flex items-center gap-2 px-4 py-3 text-xs font-mono font-semibold text-[var(--text-primary)] bg-[var(--bg-surface)] border border-[#457B9D] whitespace-nowrap shrink-0">
-                  <Terminal className="w-4 h-4 text-[#A8DADC]" aria-hidden="true" />
-                  <span>Local Prototype · UI Simulation Below</span>
+                <span className="inline-flex items-center gap-2 px-4 py-3 text-xs font-mono font-semibold text-[var(--text-primary)] bg-[var(--bg-surface)] border border-[var(--border-strong)] whitespace-nowrap shrink-0">
+                  <Terminal
+                    className="w-4 h-4 text-[var(--text-accent)]"
+                    aria-hidden="true"
+                  />
+                  <span>UI Simulation Below</span>
                 </span>
               )}
 
@@ -97,9 +100,9 @@ export function ProjectDetailView({
                   href={project.liveDemoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold bg-[#E63946] text-[#F1FAEE] hover:bg-[var(--bg-elevated)] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8DADC]"
+                  className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold bg-[#E63946] text-[#F1FAEE] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] border border-transparent hover:border-[var(--border-strong)] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                 >
-                  <span>{project.liveDemoLabel || 'Live Preview'}</span>
+                  <span>{project.liveDemoLabel || 'Live Demo'}</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
               )}
@@ -117,28 +120,29 @@ export function ProjectDetailView({
           {/* Metadata Ledger Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-6 border-t border-[var(--border-subtle)]">
             <div className="space-y-1">
-              <p className="text-xs font-mono text-[#457B9D]">SOURCE &amp; WORKSPACE</p>
+              <p className="text-xs font-mono text-[var(--accent-technical)]">
+                SOURCE REPOSITORY
+              </p>
               {project.repoUrl ? (
                 <a
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-mono font-semibold text-[#A8DADC] hover:text-[var(--text-primary)] underline underline-offset-4 break-all"
+                  className="text-sm font-mono font-semibold text-[var(--text-accent)] hover:text-[var(--text-primary)] underline underline-offset-4 break-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
                 >
                   DirishamKamesh/{project.repoName}
                 </a>
               ) : (
                 <p className="text-sm font-mono font-semibold text-[var(--text-primary)]">
-                  Local Workspace Prototype
+                  Portfolio Overview
                 </p>
               )}
-              <p className="text-xs font-mono text-[var(--text-secondary)]">
-                Path: {project.localWorkspacePath}
-              </p>
             </div>
 
             <div className="space-y-1">
-              <p className="text-xs font-mono text-[#457B9D]">PROJECT STATUS</p>
+              <p className="text-xs font-mono text-[var(--accent-technical)]">
+                PROJECT STATUS
+              </p>
               <p className="text-sm font-semibold text-[var(--text-primary)]">
                 {project.statusLabel}
               </p>
@@ -148,8 +152,8 @@ export function ProjectDetailView({
             </div>
 
             <div className="space-y-1">
-              <p className="text-xs font-mono text-[#457B9D]">
-                VERIFICATION &amp; HOSTING
+              <p className="text-xs font-mono text-[var(--accent-technical)]">
+                HOSTING &amp; VERIFICATION
               </p>
               <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                 {project.demoVerificationNote}
@@ -157,7 +161,9 @@ export function ProjectDetailView({
             </div>
 
             <div className="space-y-1">
-              <p className="text-xs font-mono text-[#457B9D]">CORE TECH STACK</p>
+              <p className="text-xs font-mono text-[var(--accent-technical)]">
+                CORE TECH STACK
+              </p>
               <p className="text-xs font-mono font-semibold text-[var(--text-primary)] leading-relaxed">
                 {project.technologies.join(' · ')}
               </p>
@@ -172,32 +178,36 @@ export function ProjectDetailView({
           {/* 1. Purpose, Problem & Personal Contribution */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4 space-y-2">
-              <p className="text-xs font-mono font-semibold text-[#A8DADC]">
+              <p className="text-xs font-mono font-semibold text-[var(--text-accent)]">
                 01. PURPOSE &amp; PROBLEM
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
-                Why this system was engineered
+                Why this application was built
               </h2>
             </div>
 
             <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 space-y-3">
-                <p className="text-xs font-mono text-[#457B9D]">PROJECT OVERVIEW</p>
+                <p className="text-xs font-mono text-[var(--accent-technical)]">
+                  PROJECT OVERVIEW
+                </p>
                 <p className="text-sm sm:text-base text-[var(--text-primary)] leading-relaxed">
                   {project.purposeAndProblem.overview}
                 </p>
               </div>
 
               <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 space-y-3">
-                <p className="text-xs font-mono text-[#457B9D]">PROBLEM ADDRESSED</p>
+                <p className="text-xs font-mono text-[var(--accent-technical)]">
+                  PROBLEM ADDRESSED
+                </p>
                 <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
                   {project.purposeAndProblem.problemStatement}
                 </p>
               </div>
 
               <div className="md:col-span-2 bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 space-y-2">
-                <p className="text-xs font-mono font-semibold text-[#A8DADC]">
-                  DOCUMENTED SCOPE &amp; CONTRIBUTION
+                <p className="text-xs font-mono font-semibold text-[var(--text-accent)]">
+                  CONTRIBUTION SUMMARY
                 </p>
                 <p className="text-sm sm:text-base text-[var(--text-primary)] leading-relaxed">
                   {project.contributionSummary}
@@ -209,20 +219,18 @@ export function ProjectDetailView({
           {/* 2. Implemented Features vs Next Steps Roadmap */}
           <div className="pt-14 border-t border-[var(--border-subtle)] grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4 space-y-2">
-              <p className="text-xs font-mono font-semibold text-[#A8DADC]">
-                02. KEY CODEBASE FILES &amp; ROADMAP
+              <p className="text-xs font-mono font-semibold text-[var(--text-accent)]">
+                02. KEY FEATURES &amp; ROADMAP
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
-                Implemented capabilities &amp; next deployment steps
+                Implemented features &amp; next steps
               </h2>
               <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-                Separates verified capabilities present in the codebase from the upcoming
-                deployment and documentation steps.
+                Separates implemented features from planned follow-up improvements.
               </p>
             </div>
 
             <div className="lg:col-span-8 space-y-8">
-              {/* Verified Implemented Features */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {project.implementedFeatures.map((feat) => (
                   <div
@@ -230,9 +238,9 @@ export function ProjectDetailView({
                     className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-2.5">
-                      <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#A8DADC]">
+                      <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--text-accent)]">
                         <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                        <span>IMPLEMENTED IN CODEBASE</span>
+                        <span>IMPLEMENTED</span>
                       </div>
                       <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
                         {feat.title}
@@ -242,22 +250,21 @@ export function ProjectDetailView({
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-[var(--border-subtle)] text-xs font-mono font-medium text-[#A8DADC]">
-                      Key files: {feat.sourceEvidence}
+                    <div className="pt-3 border-t border-[var(--border-subtle)] text-xs font-mono font-medium text-[var(--accent-technical)]">
+                      Reference: {feat.sourceEvidence}
                     </div>
                   </div>
                 ))}
               </div>
 
-              {/* Next Steps Roadmap */}
               <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 space-y-4">
-                <p className="text-xs font-mono font-semibold text-[#A8DADC]">
-                  NEXT STEPS &amp; DEPLOYMENT CHECKLIST
+                <p className="text-xs font-mono font-semibold text-[var(--text-accent)]">
+                  PLANNED NEXT STEPS
                 </p>
                 <ul className="space-y-2.5 text-sm text-[var(--text-primary)]">
                   {project.plannedOrConceptualFeatures.map((item) => (
                     <li key={item} className="flex items-baseline gap-2.5">
-                      <span className="font-mono text-xs font-bold text-[#A8DADC]">·</span>
+                      <span className="font-mono text-xs font-bold text-[#E63946]">·</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -269,7 +276,7 @@ export function ProjectDetailView({
           {/* 3. Technical Implementation & Architecture Layers */}
           <div className="pt-14 border-t border-[var(--border-subtle)] grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-4 space-y-2">
-              <p className="text-xs font-mono font-semibold text-[#A8DADC]">
+              <p className="text-xs font-mono font-semibold text-[var(--text-accent)]">
                 03. TECHNICAL IMPLEMENTATION
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">
@@ -284,7 +291,7 @@ export function ProjectDetailView({
                     key={layerObj.layer}
                     className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 space-y-3"
                   >
-                    <p className="text-xs font-mono font-semibold text-[#A8DADC]">
+                    <p className="text-xs font-mono font-semibold text-[var(--text-accent)]">
                       {layerObj.layer}
                     </p>
                     <h3 className="font-display text-base font-bold text-[var(--text-primary)]">
@@ -297,14 +304,13 @@ export function ProjectDetailView({
                 ))}
               </div>
 
-              {/* Key Engineering Decisions */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {project.engineeringDecisions.map((item, idx) => (
                   <div
                     key={item.decision}
                     className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 space-y-2.5"
                   >
-                    <p className="text-xs font-mono font-semibold text-[#A8DADC] tabular-nums">
+                    <p className="text-xs font-mono font-semibold text-[var(--text-accent)] tabular-nums">
                       DECISION 0{idx + 1}
                     </p>
                     <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
@@ -317,16 +323,17 @@ export function ProjectDetailView({
                 ))}
               </div>
 
-              {/* Documented Constraints & Honest Notes */}
               <div className="bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-6 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[var(--text-primary)]">
                   <AlertCircle className="w-4 h-4 text-[#E63946]" aria-hidden="true" />
-                  <span>DOCUMENTED CONSTRAINTS &amp; REPOSITORY NOTES</span>
+                  <span>NOTES &amp; SCOPE</span>
                 </div>
                 <ul className="space-y-2 text-sm text-[var(--text-secondary)]">
                   {project.limitationsAndNotes.map((note) => (
                     <li key={note} className="flex items-baseline gap-2.5">
-                      <span className="font-mono text-xs font-bold text-[#A8DADC]">·</span>
+                      <span className="font-mono text-xs font-bold text-[var(--text-accent)]">
+                        ·
+                      </span>
                       <span>{note}</span>
                     </li>
                   ))}
@@ -343,30 +350,30 @@ export function ProjectDetailView({
         className="py-14 sm:py-20 bg-[var(--bg-canvas)]"
       >
         <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
-          <div className="flex items-center justify-between text-xs font-mono text-[var(--text-secondary)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[var(--text-secondary)]">
             <span>CONTINUE EXPLORING WORK</span>
             <Link
               href="/#contact"
-              className="text-[#E63946] font-semibold hover:underline underline-offset-4"
+              className="text-[#E63946] font-semibold hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
             >
-              Discuss a project like this
+              Get in touch about a frontend internship
             </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Link
               href={`/work/${prevProject.slug}`}
-              className="group bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#457B9D] p-6 sm:p-8 flex flex-col justify-between gap-4 transition-colors"
+              className="group bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] p-6 sm:p-8 flex flex-col justify-between gap-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
             >
               <div className="flex items-center justify-between text-xs font-mono text-[var(--text-secondary)]">
-                <span className="inline-flex items-center gap-1.5 group-hover:text-[#A8DADC]">
+                <span className="inline-flex items-center gap-1.5 group-hover:text-[var(--text-accent)]">
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>PREVIOUS CASE STUDY</span>
                 </span>
                 <span className="tabular-nums">{prevProject.index}</span>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-[var(--text-primary)] group-hover:text-[#A8DADC] transition-colors">
+                <p className="font-display text-2xl font-bold text-[var(--text-primary)] group-hover:text-[var(--text-accent)] transition-colors">
                   {prevProject.title}
                 </p>
                 <p className="text-xs text-[var(--text-secondary)] mt-1">
@@ -377,17 +384,17 @@ export function ProjectDetailView({
 
             <Link
               href={`/work/${nextProject.slug}`}
-              className="group bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[#457B9D] p-6 sm:p-8 flex flex-col justify-between gap-4 transition-colors text-left md:text-right"
+              className="group bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] p-6 sm:p-8 flex flex-col justify-between gap-4 transition-colors text-left md:text-right focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
             >
               <div className="flex items-center justify-between text-xs font-mono text-[var(--text-secondary)]">
                 <span className="tabular-nums">{nextProject.index}</span>
-                <span className="inline-flex items-center gap-1.5 group-hover:text-[#A8DADC]">
+                <span className="inline-flex items-center gap-1.5 group-hover:text-[var(--text-accent)]">
                   <span>NEXT CASE STUDY</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-[var(--text-primary)] group-hover:text-[#A8DADC] transition-colors">
+                <p className="font-display text-2xl font-bold text-[var(--text-primary)] group-hover:text-[var(--text-accent)] transition-colors">
                   {nextProject.title}
                 </p>
                 <p className="text-xs text-[var(--text-secondary)] mt-1">

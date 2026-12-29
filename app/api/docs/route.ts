@@ -2,6 +2,17 @@ import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs/promises';
 import path from 'path';
 
+const RESUME_RELATIVE_PATH = [
+  'public',
+  'assets',
+  'aistudio',
+  'Dirisham_Kamesh___Frontend_Developer_Intern_Resume__1__9dca12ff.pdf',
+];
+const RESUME_UPLOAD_FILENAME =
+  'Dirisham_Kamesh_Frontend_Developer_Intern_Resume.pdf';
+const MAX_TITLE_LENGTH = 200;
+const MAX_CONTENT_LENGTH = 50000;
+
 interface DocsStructuralElement {
   paragraph?: {
     elements?: Array<{
@@ -10,6 +21,15 @@ interface DocsStructuralElement {
       };
     }>;
   };
+}
+
+function getBearerHeader(req: NextRequest): string | null {
+  const auth = req.headers.get('Authorization')?.trim();
+  if (!auth || !auth.toLowerCase().startsWith('bearer ')) {
+    return null;
+  }
+  const tokenValue = auth.slice(7).trim();
+  return tokenValue.length > 0 ? `Bearer ${tokenValue}` : null;
 }
 
 function extractPlainTextFromDoc(docData: {
@@ -32,16 +52,26 @@ function extractPlainTextFromDoc(docData: {
 }
 
 export async function GET(req: NextRequest) {
-  const token = req.headers.get('Authorization');
+  const token = getBearerHeader(req);
   if (!token) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json(
+      { error: 'Unauthorized: valid Bearer token required' },
+      { status: 401 }
+    );
   }
 
   const { searchParams } = new URL(req.url);
-  const documentId = searchParams.get('documentId');
+  const documentId = searchParams.get('documentId')?.trim();
 
   try {
     if (documentId) {
+      if (!/^[a-zA-Z0-9_-]+$/.test(documentId)) {
+        return NextResponse.json(
+          { error: 'Invalid documentId format' },
+          { status: 400 }
+        );
+      }
+
       const docRes = await fetch(
         `https://docs.googleapis.com/v1/documents/${encodeURIComponent(documentId)}`,
         {
@@ -66,7 +96,6 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    // Otherwise list recent Google Docs from Drive
     const query = encodeURIComponent(
       "mimeType='application/vnd.google-apps.document' and trashed=false"
     );
@@ -101,30 +130,68 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  const token = req.headers.get('Authorization');
+  const token = getBearerHeader(req);
   if (!token) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    return NextResponse.json(
+      { error: 'Unauthorized: valid Bearer token required' },
+      { status: 401 }
+    );
   }
 
   try {
     const body = await req.json();
     const { action, title, content, documentId } = body as {
-      action: 'create' | 'append' | 'uploadResumePdf';
+      action?: string;
       title?: string;
       content?: string;
       documentId?: string;
     };
 
-    if (action === 'uploadResumePdf') {
-      const pdfPath = path.join(
-        process.cwd(),
-        'public',
-        'Dirisham_Kamesh_Resume.pdf'
+    if (
+      action !== 'create' &&
+      action !== 'append' &&
+      action !== 'uploadResumePdf'
+    ) {
+      return NextResponse.json(
+        { error: 'Unsupported action. Expected create, append, or uploadResumePdf.' },
+        { status: 400 }
       );
+    }
+
+    if (title !== undefined && typeof title !== 'string') {
+      return NextResponse.json(
+        { error: 'title must be a string' },
+        { status: 400 }
+      );
+    }
+
+    if (content !== undefined && typeof content !== 'string') {
+      return NextResponse.json(
+        { error: 'content must be a string' },
+        { status: 400 }
+      );
+    }
+
+    if (title && title.length > MAX_TITLE_LENGTH) {
+      return NextResponse.json(
+        { error: `title exceeds maximum length of ${MAX_TITLE_LENGTH} characters` },
+        { status: 400 }
+      );
+    }
+
+    if (content && content.length > MAX_CONTENT_LENGTH) {
+      return NextResponse.json(
+        { error: `content exceeds maximum length of ${MAX_CONTENT_LENGTH} characters` },
+        { status: 400 }
+      );
+    }
+
+    if (action === 'uploadResumePdf') {
+      const pdfPath = path.join(process.cwd(), ...RESUME_RELATIVE_PATH);
       const pdfBuffer = await fs.readFile(pdfPath);
       const boundary = '-------314159265358979323846';
       const metadata = JSON.stringify({
-        name: title || 'Dirisham_Kamesh_Resume.pdf',
+        name: title?.trim() || RESUME_UPLOAD_FILENAME,
         mimeType: 'application/pdf',
       });
 
@@ -174,15 +241,16 @@ export async function POST(req: NextRequest) {
     }
 
     if (action === 'append') {
-      if (!documentId || !content) {
+      const trimmedDocId = documentId?.trim();
+      if (!trimmedDocId || !/^[a-zA-Z0-9_-]+$/.test(trimmedDocId) || !content?.trim()) {
         return NextResponse.json(
-          { error: 'documentId and content are required for append' },
+          { error: 'Valid documentId and non-empty content are required for append' },
           { status: 400 }
         );
       }
 
       const updateRes = await fetch(
-        `https://docs.googleapis.com/v1/documents/${encodeURIComponent(documentId)}:batchUpdate`,
+        `https://docs.googleapis.com/v1/documents/${encodeURIComponent(trimmedDocId)}:batchUpdate`,
         {
           method: 'POST',
           headers: {
@@ -215,13 +283,15 @@ export async function POST(req: NextRequest) {
 
       return NextResponse.json({
         success: true,
-        documentId,
-        webViewLink: `https://docs.google.com/document/d/${documentId}/edit`,
+        documentId: trimmedDocId,
+        webViewLink: `https://docs.google.com/document/d/${trimmedDocId}/edit`,
       });
     }
 
-    // Default action: create a new Google Doc and populate its body
-    const docTitle = (title || 'Dirisham Kamesh — Portfolio Dossier').trim();
+    // Explicit action === 'create'
+    const docTitle = (
+      title?.trim() || 'Dirisham Kamesh — Frontend Developer Intern Resume'
+    ).slice(0, MAX_TITLE_LENGTH);
     const createRes = await fetch('https://docs.googleapis.com/v1/documents', {
       method: 'POST',
       headers: {

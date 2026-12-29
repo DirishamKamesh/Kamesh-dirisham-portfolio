@@ -1,7 +1,6 @@
 import { profileData } from '@/data/profile';
 
 export type InquiryCategory =
-  | 'Freelance Project'
   | 'Internship Opportunity'
   | 'Technical Collaboration'
   | 'General Inquiry';
@@ -10,7 +9,6 @@ export interface InquiryFormPayload {
   name: string;
   email: string;
   inquiryType: InquiryCategory;
-  serviceInterest?: string;
   organizationOrRole?: string;
   message: string;
 }
@@ -42,7 +40,7 @@ export function validateInquiryForm(payload: InquiryFormPayload): InquiryValidat
 
   const trimmedMessage = payload.message.trim();
   if (!trimmedMessage) {
-    errors.message = 'Please include a short summary of your project, role, or question.';
+    errors.message = 'Please include a short summary of the internship role, team, or question.';
   } else if (trimmedMessage.length < 15) {
     errors.message = 'Please share a bit more detail (at least 15 characters).';
   }
@@ -57,10 +55,8 @@ export function buildFormattedInquiryBody(payload: InquiryFormPayload): {
 } {
   const subjectPrefix =
     payload.inquiryType === 'Internship Opportunity'
-      ? '[Internship Inquiry]'
-      : payload.inquiryType === 'Freelance Project'
-        ? '[Freelance Project]'
-        : `[${payload.inquiryType}]`;
+      ? '[Frontend Internship Inquiry]'
+      : `[${payload.inquiryType}]`;
 
   const subject = `${subjectPrefix} ${payload.name.trim()}${
     payload.organizationOrRole?.trim() ? ` — ${payload.organizationOrRole.trim()}` : ''
@@ -77,10 +73,7 @@ export function buildFormattedInquiryBody(payload: InquiryFormPayload): {
     `Email: ${payload.email.trim()}`,
     `Inquiry Type: ${payload.inquiryType}`,
     ...(payload.organizationOrRole?.trim()
-      ? [`Organization / Context: ${payload.organizationOrRole.trim()}`]
-      : []),
-    ...(payload.serviceInterest?.trim()
-      ? [`Relevant Capability: ${payload.serviceInterest.trim()}`]
+      ? [`Company / Team / Role: ${payload.organizationOrRole.trim()}`]
       : []),
   ];
 

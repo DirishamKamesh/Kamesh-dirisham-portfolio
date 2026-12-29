@@ -33,10 +33,10 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { id: 'work', label: 'Work', href: '/#work', sectionId: 'work' },
   {
-    id: 'services',
-    label: 'Services',
-    href: '/#capabilities',
-    sectionId: 'capabilities',
+    id: 'tech-stack',
+    label: 'Stack',
+    href: '/#tech-stack',
+    sectionId: 'tech-stack',
   },
   { id: 'skills', label: 'Skills', href: '/#skills', sectionId: 'skills' },
   { id: 'about', label: 'About', href: '/#about', sectionId: 'about' },
@@ -103,7 +103,7 @@ export function SiteHeader() {
         return;
       }
 
-      const sectionIds = ['work', 'capabilities', 'skills', 'about', 'contact'];
+      const sectionIds = ['work', 'tech-stack', 'skills', 'about', 'google-docs-workspace', 'contact'];
       const viewportOffset = scrollY + 160;
       let current = '';
 
@@ -167,10 +167,15 @@ export function SiteHeader() {
 
   return (
     <header
+      data-theme-mode={theme}
       className={`sticky top-0 z-40 w-full transition-colors duration-300 ${
         scrolled
-          ? 'bg-[var(--bg-header)] backdrop-blur-md border-b border-[var(--border-subtle)] shadow-[0_4px_24px_rgba(6,13,22,0.28)]'
-          : 'bg-[var(--bg-surface)]/90 backdrop-blur-sm border-b border-[var(--border-subtle)]'
+          ? isDark
+            ? 'bg-[#14263F]/90 backdrop-blur-md border-b border-[#243E5C] shadow-[0_4px_24px_rgba(6,13,22,0.35)]'
+            : 'bg-[#F1FAEE]/92 backdrop-blur-md border-b border-[#A8DADC] shadow-[0_4px_24px_rgba(29,53,87,0.10)]'
+          : isDark
+            ? 'bg-[#14263F]/85 backdrop-blur-sm border-b border-[#243E5C]'
+            : 'bg-[#FFFFFF]/90 backdrop-blur-sm border-b border-[#A8DADC]'
       }`}
     >
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4 sm:gap-6">
@@ -191,10 +196,22 @@ export function SiteHeader() {
             aria-label="Dirisham Kamesh — Home"
             className="group inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8DADC]"
           >
-            <span className="inline-flex items-center justify-center w-8 h-8 bg-[var(--accent-primary)] text-[var(--accent-primary-fg)] font-display text-xs font-extrabold tracking-tight group-hover:bg-[#E63946] group-hover:text-[#F1FAEE] transition-colors duration-150">
+            <span
+              className={`inline-flex items-center justify-center w-8 h-8 font-display text-xs font-extrabold tracking-tight group-hover:bg-[#E63946] group-hover:text-[#F1FAEE] transition-colors duration-150 ${
+                isDark
+                  ? 'bg-[#A8DADC] text-[#0D1929]'
+                  : 'bg-[#1D3557] text-[#F1FAEE]'
+              }`}
+            >
               DK
             </span>
-            <span className="font-display text-sm sm:text-base font-bold tracking-tight text-[var(--text-primary)] group-hover:text-[#A8DADC] transition-colors duration-150">
+            <span
+              className={`font-display text-sm sm:text-base font-bold tracking-tight transition-colors duration-150 ${
+                isDark
+                  ? 'text-[#F1FAEE] group-hover:text-[#A8DADC]'
+                  : 'text-[#1D3557] group-hover:text-[#E63946]'
+              }`}
+            >
               <span className="text-[#457B9D] font-normal mr-1.5 hidden sm:inline">
                 —
               </span>
@@ -218,8 +235,12 @@ export function SiteHeader() {
                 aria-current={isActive ? 'location' : undefined}
                 className={`relative py-2 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8DADC] ${
                   isActive
-                    ? 'text-[var(--accent-primary)] font-semibold'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    ? isDark
+                      ? 'text-[#A8DADC] font-semibold'
+                      : 'text-[#1D3557] font-semibold'
+                    : isDark
+                      ? 'text-[#9CB8CC] hover:text-[#F1FAEE]'
+                      : 'text-[#3B6B8A] hover:text-[#1D3557]'
                 }`}
               >
                 <span>{item.label}</span>
@@ -230,7 +251,9 @@ export function SiteHeader() {
                     layoutId={
                       reducedMotion ? undefined : 'navbar-active-underline'
                     }
-                    className="absolute left-0 right-0 -bottom-[1px] h-[2px] bg-[var(--accent-primary)]"
+                    className={`absolute left-0 right-0 -bottom-[1px] h-[2px] ${
+                      isDark ? 'bg-[#A8DADC]' : 'bg-[#E63946]'
+                    }`}
                     transition={{
                       type: 'spring',
                       stiffness: 420,
@@ -247,7 +270,11 @@ export function SiteHeader() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => soundController.playSubtleTick(540)}
-              className="inline-flex items-center gap-1 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[#E63946] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8DADC]"
+              className={`inline-flex items-center gap-1 py-2 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8DADC] ${
+                isDark
+                  ? 'text-[#9CB8CC] hover:text-[#E63946]'
+                  : 'text-[#3B6B8A] hover:text-[#E63946]'
+              }`}
             >
               <span>Resume</span>
               <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -268,7 +295,9 @@ export function SiteHeader() {
           {/* Compact borderless icon-only links on wide desktop where space allows */}
           <div
             aria-label="Social profiles"
-            className="hidden xl:flex items-center gap-1 pr-2 border-r border-[var(--border-subtle)]"
+            className={`hidden xl:flex items-center gap-1 pr-2 border-r transition-colors duration-200 ${
+              isDark ? 'border-[#243E5C]' : 'border-[#A8DADC]'
+            }`}
           >
             {VERIFIED_SOCIALS.map((social) => {
               const Icon = social.icon;
@@ -280,9 +309,13 @@ export function SiteHeader() {
                   rel="noopener noreferrer"
                   aria-label={`${social.label} profile`}
                   onClick={() => soundController.playSubtleTick(520)}
-                  className="inline-flex items-center justify-center w-8 h-8 text-[var(--text-secondary)] hover:text-[#A8DADC] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8DADC]"
+                  className={`inline-flex items-center justify-center w-8 h-8 rounded-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+                    isDark
+                      ? 'text-[#9CB8CC] hover:text-[#A8DADC] hover:bg-[#1D3557]/60 focus-visible:outline-[#A8DADC]'
+                      : 'text-[#1D3557] hover:text-[#E63946] hover:bg-[#A8DADC]/30 focus-visible:outline-[#1D3557]'
+                  }`}
                 >
-                  <Icon className="w-4 h-4" aria-hidden="true" />
+                  <Icon className="w-4 h-4 transition-colors duration-150" aria-hidden="true" />
                 </a>
               );
             })}
@@ -295,8 +328,12 @@ export function SiteHeader() {
               onClick={(e) => handleAnchorClick(e, 'contact')}
               className={`hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-mono font-semibold tracking-wider uppercase transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8DADC] ${
                 activeSection === 'contact'
-                  ? 'bg-[#A8DADC] text-[#0D1929]'
-                  : 'bg-[#E63946] text-[#F1FAEE] hover:bg-[#A8DADC] hover:text-[#0D1929]'
+                  ? isDark
+                    ? 'bg-[#A8DADC] text-[#0D1929]'
+                    : 'bg-[#1D3557] text-[#F1FAEE]'
+                  : isDark
+                    ? 'bg-[#E63946] text-[#F1FAEE] hover:bg-[#A8DADC] hover:text-[#0D1929]'
+                    : 'bg-[#E63946] text-[#F1FAEE] hover:bg-[#1D3557] hover:text-[#F1FAEE]'
               }`}
             >
               <span>LET&apos;S TALK</span>
@@ -316,7 +353,11 @@ export function SiteHeader() {
             aria-label={
               mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'
             }
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 text-[var(--text-primary)] border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[#A8DADC] hover:text-[#A8DADC] transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A8DADC]"
+            className={`md:hidden inline-flex items-center justify-center w-10 h-10 border transition-colors cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 ${
+              isDark
+                ? 'text-[#F1FAEE] border-[#457B9D] bg-[#14263F] hover:border-[#A8DADC] hover:text-[#A8DADC] focus-visible:outline-[#A8DADC]'
+                : 'text-[#1D3557] border-[#457B9D] bg-[#FFFFFF] hover:border-[#E63946] hover:text-[#E63946] focus-visible:outline-[#1D3557]'
+            }`}
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -342,10 +383,18 @@ export function SiteHeader() {
               reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }
             }
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden bg-[var(--bg-surface)] border-b border-[var(--border-subtle)] px-4 sm:px-6 pt-3 pb-6 shadow-[0_16px_40px_rgba(6,13,22,0.45)]"
+            className={`md:hidden border-b px-4 sm:px-6 pt-3 pb-6 transition-colors duration-200 ${
+              isDark
+                ? 'bg-[#14263F] border-[#243E5C] shadow-[0_16px_40px_rgba(6,13,22,0.5)]'
+                : 'bg-[#FFFFFF] border-[#A8DADC] shadow-[0_16px_40px_rgba(29,53,87,0.16)]'
+            }`}
           >
             <nav aria-label="Mobile navigation links" className="flex flex-col">
-              <div className="divide-y divide-[var(--border-subtle)]">
+              <div
+                className={`divide-y ${
+                  isDark ? 'divide-[#243E5C]' : 'divide-[#A8DADC]/60'
+                }`}
+              >
                 {NAV_ITEMS.map((item, idx) => {
                   const isActive = activeSection === item.sectionId;
                   return (
@@ -356,8 +405,12 @@ export function SiteHeader() {
                       aria-current={isActive ? 'location' : undefined}
                       className={`flex items-center justify-between py-3.5 px-2 text-base font-display font-bold transition-colors ${
                         isActive
-                          ? 'text-[var(--accent-primary)]'
-                          : 'text-[var(--text-primary)] hover:text-[#A8DADC]'
+                          ? isDark
+                            ? 'text-[#A8DADC]'
+                            : 'text-[#E63946]'
+                          : isDark
+                            ? 'text-[#F1FAEE] hover:text-[#A8DADC]'
+                            : 'text-[#1D3557] hover:text-[#E63946]'
                       }`}
                     >
                       <span className="flex items-center gap-3">
@@ -367,7 +420,11 @@ export function SiteHeader() {
                         <span>{item.label}</span>
                       </span>
                       {isActive && (
-                        <span className="text-[11px] font-mono font-semibold text-[var(--accent-primary)]">
+                        <span
+                          className={`text-[11px] font-mono font-semibold ${
+                            isDark ? 'text-[#A8DADC]' : 'text-[#E63946]'
+                          }`}
+                        >
                           ACTIVE
                         </span>
                       )}
@@ -380,7 +437,9 @@ export function SiteHeader() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between py-3.5 px-2 text-base font-display font-bold text-[#E63946] hover:text-[#A8DADC] transition-colors"
+                    className={`flex items-center justify-between py-3.5 px-2 text-base font-display font-bold text-[#E63946] transition-colors ${
+                      isDark ? 'hover:text-[#A8DADC]' : 'hover:text-[#1D3557]'
+                    }`}
                   >
                     <span className="flex items-center gap-3">
                       <span className="font-mono text-xs font-normal text-[#457B9D] tabular-nums">
@@ -394,13 +453,25 @@ export function SiteHeader() {
               </div>
 
               {/* Theme Switcher Row inside Mobile Menu */}
-              <div className="pt-4 mt-2 border-t border-[var(--border-subtle)] flex items-center justify-between gap-4 px-2">
+              <div
+                className={`pt-4 mt-2 border-t flex items-center justify-between gap-4 px-2 ${
+                  isDark ? 'border-[#243E5C]' : 'border-[#A8DADC]/60'
+                }`}
+              >
                 <div className="flex flex-col">
-                  <span className="text-xs font-mono text-[var(--text-secondary)]">
+                  <span
+                    className={`text-xs font-mono ${
+                      isDark ? 'text-[#9CB8CC]' : 'text-[#3B6B8A]'
+                    }`}
+                  >
                     COLOR APPEARANCE
                   </span>
-                  <span className="text-xs font-display font-bold text-[var(--text-primary)] mt-0.5">
-                    {theme === 'dark'
+                  <span
+                    className={`text-xs font-display font-bold mt-0.5 ${
+                      isDark ? 'text-[#F1FAEE]' : 'text-[#1D3557]'
+                    }`}
+                  >
+                    {isDark
                       ? 'Midnight Blueprint (Dark)'
                       : 'Daylight Blueprint (Light)'}
                   </span>
@@ -414,11 +485,19 @@ export function SiteHeader() {
               </div>
 
               {/* Primary Mobile CTA */}
-              <div className="pt-4 mt-3 border-t border-[var(--border-subtle)]">
+              <div
+                className={`pt-4 mt-3 border-t ${
+                  isDark ? 'border-[#243E5C]' : 'border-[#A8DADC]/60'
+                }`}
+              >
                 <Link
                   href="/#contact"
                   onClick={(e) => handleAnchorClick(e, 'contact')}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 text-xs font-mono font-semibold tracking-wider uppercase bg-[#E63946] text-[#F1FAEE] hover:bg-[#A8DADC] hover:text-[#0D1929] transition-colors"
+                  className={`w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 text-xs font-mono font-semibold tracking-wider uppercase bg-[#E63946] text-[#F1FAEE] transition-colors ${
+                    isDark
+                      ? 'hover:bg-[#A8DADC] hover:text-[#0D1929]'
+                      : 'hover:bg-[#1D3557] hover:text-[#F1FAEE]'
+                  }`}
                 >
                   <span>LET&apos;S TALK</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
@@ -426,8 +505,16 @@ export function SiteHeader() {
               </div>
 
               {/* Clean Unboxed Social Row in Mobile Menu */}
-              <div className="pt-4 mt-4 border-t border-[var(--border-subtle)] flex flex-col gap-2.5">
-                <span className="text-[11px] font-mono text-[var(--text-secondary)]">
+              <div
+                className={`pt-4 mt-4 border-t flex flex-col gap-2.5 ${
+                  isDark ? 'border-[#243E5C]' : 'border-[#A8DADC]/60'
+                }`}
+              >
+                <span
+                  className={`text-[11px] font-mono ${
+                    isDark ? 'text-[#9CB8CC]' : 'text-[#3B6B8A]'
+                  }`}
+                >
                   CONNECT
                 </span>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -441,7 +528,11 @@ export function SiteHeader() {
                         rel="noopener noreferrer"
                         aria-label={social.label}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-primary)] hover:text-[#A8DADC] transition-colors"
+                        className={`inline-flex items-center gap-1.5 text-xs font-mono transition-colors ${
+                          isDark
+                            ? 'text-[#F1FAEE] hover:text-[#A8DADC]'
+                            : 'text-[#1D3557] hover:text-[#E63946]'
+                        }`}
                       >
                         <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{social.label}</span>
@@ -452,7 +543,11 @@ export function SiteHeader() {
                     href={`mailto:${profileData.contact.email}`}
                     aria-label="Email Dirisham Kamesh"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-[var(--text-primary)] hover:text-[#A8DADC] transition-colors"
+                    className={`inline-flex items-center gap-1.5 text-xs font-mono transition-colors ${
+                      isDark
+                        ? 'text-[#F1FAEE] hover:text-[#A8DADC]'
+                        : 'text-[#1D3557] hover:text-[#E63946]'
+                    }`}
                   >
                     <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Email</span>
